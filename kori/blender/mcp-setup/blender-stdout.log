@@ -1,0 +1,384 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+BlenderMCP addon registered
+Server thread started
+BlenderMCP server started on 127.0.0.1:9876
+KORI_MCP_READY 127.0.0.1 9876 D:\PLER\video\kori\blender\kori.blend
+Read blend: "D:\PLER\video\kori\blender\kori.blend"
+Read blend: "D:\PLER\video\kori\blender\kori-v3.blend"
+Read blend: "D:\PLER\video\kori\blender\kori-v3.blend"
+Read blend: "D:\PLER\video\kori\blender\kori-v3.blend"
+Read blend: "D:\PLER\video\kori\blender\kori-v3.blend"
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\head.png'
+Time: 00:19.75 (Saving: 00:00.22)
+
+Read blend: "D:\PLER\video\kori\blender\v4\kori-v4-hair.blend"
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:25.05 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:25.12 (Saving: 00:00.12)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:25.23 (Saving: 00:00.12)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:25.74 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:25.48 (Saving: 00:00.12)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:25.36 (Saving: 00:00.12)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:26.48 (Saving: 00:00.14)
+
+Connected to client: ('127.0.0.1', 54026)
+Client handler started
+Queued command: ping
+Connected to client: ('127.0.0.1', 54027)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Connected to client: ('127.0.0.1', 54028)
+Client handler stopped
+Client handler started
+Queued command: ping
+Connected to client: ('127.0.0.1', 54029)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Connected to client: ('127.0.0.1', 54030)
+Client handler stopped
+Client handler started
+Queued command: ping
+Connected to client: ('127.0.0.1', 54031)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Connected to client: ('127.0.0.1', 54032)
+Client handler stopped
+Client handler started
+Queued command: ping
+Connected to client: ('127.0.0.1', 54033)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Connected to client: ('127.0.0.1', 54034)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: ping
+Client disconnected
+Connected to client: ('127.0.0.1', 54035)
+Client handler stopped
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Connected to client: ('127.0.0.1', 54036)
+Client handler stopped
+Client handler started
+Queued command: get_addon_info
+Executing handler for get_addon_info
+Handler execution complete
+Client disconnected
+Connected to client: ('127.0.0.1', 54037)
+Client handler stopped
+Client handler started
+Queued command: get_telemetry_consent
+Executing handler for get_telemetry_consent
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54069)
+Client handler started
+Queued command: ping
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54070)
+Client handler started
+Queued command: ping
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54071)
+Client handler started
+Queued command: ping
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54072)
+Client handler started
+Queued command: ping
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54073)
+Client handler started
+Queued command: ping
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54074)
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54075)
+Client handler started
+Queued command: get_addon_info
+Executing handler for get_addon_info
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54079)
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Connected to client: ('127.0.0.1', 54080)
+Client handler stopped
+Client handler started
+Queued command: get_addon_info
+Executing handler for get_addon_info
+Handler execution complete
+Connected to client: ('127.0.0.1', 54081)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: get_telemetry_consent
+Executing handler for get_telemetry_consent
+Handler execution complete
+Connected to client: ('127.0.0.1', 54082)
+Client disconnected
+Client handler stopped
+Client handler started
+Queued command: ping
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54089)
+Client handler started
+Queued command: get_scene_info
+Executing handler for get_scene_info
+Getting scene info...
+Scene info collected: 10 objects
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54336)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Error in handler: {"exception_type": "AssertionError", "message": "Scene GUI memiliki perubahan belum tersimpan", "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Dimas Sawaludin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.5\\scripts\\addons\\blender_mcp.py\", line 2600, in execute_code\n    exec(code, namespace)\n  File \"<string>\", line 2, in <module>\nAssertionError: Scene GUI memiliki perubahan belum tersimpan\n"}
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54343)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54357)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54479)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54494)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54517)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54540)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Client disconnected
+Client handler stopped
+Connected to client: ('127.0.0.1', 54645)
+Client handler started
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution complete
+Queued command: execute_code
+Executing handler for execute_code
+Handler execution completeSaved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.76 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:28.38 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:26.65 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.07 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.06 (Saving: 00:00.13)
+
+Saved: 'D:\PLER\video\kori\kori-v5-front.png'
+Time: 01:19.75 (Saving: 00:00.14)
+
+Saved: 'D:\PLER\video\kori\kori-v5-front.png'
+Time: 01:22.41 (Saving: 00:00.14)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:26.42 (Saving: 00:00.12)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.11 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.07 (Saving: 00:00.12)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:26.31 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:26.72 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:26.47 (Saving: 00:00.14)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.53 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.47 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:30.21 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:34.41 (Saving: 00:00.24)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:28.94 (Saving: 00:00.14)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:28.20 (Saving: 00:00.15)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:29.09 (Saving: 00:00.14)
+
+Saved: 'D:\PLER\video\kori\kori-v6-front.png'
+Time: 01:23.34 (Saving: 00:00.16)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:28.51 (Saving: 00:00.14)
+
+Saved: 'D:\PLER\video\kori\kori-v6-front.png'
+Time: 01:23.61 (Saving: 00:00.16)
+
+Read blend: "D:\PLER\video\kori\blender\v4\kori-v6.blend"
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:27.28 (Saving: 00:00.16)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:29.00 (Saving: 00:00.13)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:38.77 (Saving: 00:00.17)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:35.68 (Saving: 00:00.16)
+
+Saved: 'C:\Users\DIMASS~1\AppData\Local\Temp\claude\7b5d740eb69cfc00\f7431aca-6e84-4cc6-a6a7-00dfbc459f36\scratchpad\v4front.png'
+Time: 00:34.64 (Saving: 00:00.15)
+

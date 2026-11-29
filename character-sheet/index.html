@@ -1,0 +1,302 @@
+<title>Ruki Character Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: lembar model animasi — header nama, turnaround, palet, grid ekspresi, chart mulut, catatan 3D */
+:root{
+  --bg:#EEF3F7; --panel:#FFFFFF; --line:#D5DEE6; --fg:#1F2A33; --muted:#5D6B78; --accent:#2F9C92; --tag:#E3F1EF;
+  --f-display:"Fredoka","Baloo 2",system-ui,sans-serif;
+  --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141A21; --panel:#1D252E; --line:#2C3743; --fg:#E7EDF2; --muted:#9AA8B5; --accent:#5CC7BC; --tag:#1E3533; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141A21; --panel:#1D252E; --line:#2C3743; --fg:#E7EDF2; --muted:#9AA8B5; --accent:#5CC7BC; --tag:#1E3533; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:2px solid var(--line);padding-bottom:20px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0;letter-spacing:-.01em}
+h1 small{display:block;font-size:.95rem;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.meta{display:grid;grid-template-columns:auto auto;gap:2px 16px;font-size:.88rem}
+.meta dt{color:var(--muted)} .meta dd{margin:0;font-weight:700}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;margin:0 0 4px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 16px;max-width:65ch}
+.turn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fig svg{width:100%;height:auto;display:block;max-width:100%}
+.fig .cap{font-family:var(--f-display);font-weight:600;font-size:1.02rem}
+.fig .hint{font-size:.82rem;color:var(--muted);line-height:1.35}
+.traits{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
+.traits ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.sw i{width:40px;height:40px;border-radius:9px;flex:none;border:1px solid rgba(0,0,0,.15)}
+.sw b{display:block;font-size:.88rem} .sw code{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.grid .fig{padding:8px 8px 10px}
+.num{font-family:var(--f-mono);font-size:.72rem;color:var(--accent);background:var(--tag);border-radius:6px;padding:1px 6px;align-self:flex-start}
+.visemes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.notes h3{font-family:var(--f-display);font-weight:600;font-size:1.1rem;margin:0 0 8px}
+.notes p,.notes li{font-size:.92rem}
+.notes ul{margin:0;padding-left:18px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1><small>Character sheet · chibi v1</small>Ruki</h1>
+    <dl class="meta">
+      <dt>Proporsi</dt><dd>2 kepala (chibi)</dd>
+      <dt>Vibe</dt><dd>cuek, kalem, suka musik</dd>
+      <dt>Ciri khas</dt><dd>headphone putih + permen</dd>
+      <dt>Ekspresi</dt><dd>24 + 6 mulut lip-sync</dd>
+    </dl>
+  </header>
+
+  <section>
+    <h2>Turnaround</h2>
+    <p class="lead">Pose dasar (A-pose santai) untuk acuan modeling. Nama "Ruki" masih nama kerja, bebas diganti.</p>
+    <div class="turn">
+      <div class="fig"><svg id="front" viewBox="0 18 200 316" role="img" aria-label="Tampak depan"></svg><span class="cap">Depan</span></div>
+      <div class="fig"><svg id="back" viewBox="0 18 200 316" role="img" aria-label="Tampak belakang"></svg><span class="cap">Belakang</span></div>
+      <div class="traits">
+        <h2 style="font-size:1.15rem">Ciri yang wajib konsisten</h2>
+        <ul>
+          <li>Rambut bob/bowl cut pirang pucat, poni rata bergerigi menutup alis sampai kelopak.</li>
+          <li>Mata setengah terbuka (default "bosan"), iris biru keabuan.</li>
+          <li>Headphone putih over-ear dengan titik aksen tosca di sisi luar.</li>
+          <li>Hoodie abu-abu di dalam jaket hitam terbuka, tali hoodie putih.</li>
+          <li>Pin bulat tosca di dada kiri jaket.</li>
+          <li>Prop: lolipop pink bulat dengan gagang putih.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Palet warna</h2>
+    <p class="lead">Pakai nilai ini persis di material 3D supaya warnanya sama di tiap video.</p>
+    <div class="pal" id="pal"></div>
+  </section>
+
+  <section>
+    <h2>Ekspresi wajah</h2>
+    <p class="lead">24 ekspresi. Tiap kartu ada saran kapan dipakai di video. Di 3D, ini jadi shape key / blendshape (mata, alis, mulut terpisah) plus prop efek 2D.</p>
+    <div class="grid" id="expr"></div>
+  </section>
+
+  <section>
+    <h2>Mulut lip-sync</h2>
+    <p class="lead">Enam bentuk mulut dasar untuk narasi suara. Cukup untuk lip-sync otomatis dari audio (A, I, U, E, O, tutup).</p>
+    <div class="visemes" id="vis"></div>
+  </section>
+
+  <section class="notes">
+    <div class="traits"><h3>Catatan untuk modeling 3D</h3><ul>
+      <li>Tinggi kepala kira-kira sama dengan tinggi badan sampai kaki (rasio 1 : 1).</li>
+      <li>Shading toon/cel 2 tone + outline (inverted hull), biar tetap mirip gambar 2D.</li>
+      <li>Mata, alis, mulut dibuat sebagai tekstur/decal yang bisa diganti, bukan geometri.</li>
+      <li>Poni dibuat mesh terpisah supaya alis bisa "tembus" poni seperti anime.</li>
+    </ul></div>
+    <div class="traits"><h3>Rig minimal</h3><ul>
+      <li>Kepala, leher, tulang belakang, lengan (bahu, siku, tangan), kaki.</li>
+      <li>Tangan mitten-style: jempol + 4 jari menyatu cukup untuk chibi.</li>
+      <li>Bone tambahan: poni (goyang), tali hoodie, lolipop (attach ke tangan/mulut).</li>
+    </ul></div>
+    <div class="traits"><h3>Efek 2D (overlay)</h3><ul>
+      <li>Blush, keringat, urat marah, tanda tanya, zzz, not musik, hati, kilau.</li>
+      <li>Disimpan sebagai sprite PNG transparan, ditempel ke kepala saat ekspresi aktif.</li>
+    </ul></div>
+  </section>
+</div>
+
+<script>
+const C={ink:'#3B2F2A',hair:'#EFE3BE',hairS:'#D8CBA2',skin:'#FBE8D6',iris:'#7E9DB5',pupil:'#2B3A48',brow:'#8C7A52',
+  phone:'#F5F5F2',pad:'#4A4F57',hood:'#BFC2CA',jacket:'#2E3138',pants:'#3A4256',shoe:'#FAFAFA',candy:'#F07C93',
+  accent:'#4FB3A9',blush:'#F49AA6',mouth:'#7A3036',tongue:'#E77F86',tear:'#8EC9EE',gold:'#F6C945'};
+let uid=0;
+const S=(w=3)=>`stroke="${C.ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const EY=133;
+
+function irisEye(cx,cy,shape,lid,dx,dy,r=8){
+  const id='ce'+(uid++);
+  return `<clipPath id="${id}">${shape}</clipPath>${shape.replace('/>',` fill="#fff"/>`)}
+  <g clip-path="url(#${id})"><circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${C.iris}"/>
+  <circle cx="${cx+dx}" cy="${cy+dy+1}" r="${r*.5}" fill="${C.pupil}"/>
+  <circle cx="${cx+dx+2.6}" cy="${cy+dy-2.6}" r="${r*.32}" fill="#fff"/></g>${lid}`;
+}
+function star(x,y,R,r){let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;p.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1))}return p.join(' ')}
+function heartPath(x,y,s){return `M${x},${y+s*.9} C${x-s*1.6},${y} ${x-s*.9},${y-s*1.1} ${x},${y-s*.35} C${x+s*.9},${y-s*1.1} ${x+s*1.6},${y} ${x},${y+s*.9}Z`}
+
+function eye(cx,cy,t,side,o={}){
+  const dx=o.dx||0,dy=o.dy||0, out=cx+12*side, inn=cx-12*side;
+  switch(t){
+    case 'open': case 'teary': {
+      let s=irisEye(cx,cy,`<ellipse cx="${cx}" cy="${cy}" rx="11" ry="12"/>`,
+        `<path d="M${cx-13},${cy-4} Q${cx},${cy-16} ${cx+13},${cy-4}" fill="none" ${S(3.5)}/>`,dx,dy+1);
+      if(t==='teary') s+=`<circle cx="${cx-4+dx}" cy="${cy+5}" r="2" fill="#fff"/><path d="M${cx-10},${cy+9} Q${cx},${cy+15} ${cx+10},${cy+9}" fill="none" stroke="${C.tear}" stroke-width="3.5" stroke-linecap="round"/>`;
+      return s;}
+    case 'half': return irisEye(cx,cy,`<path d="M${cx-12},${cy-3} Q${cx},${cy-5} ${cx+12},${cy-3} Q${cx+11},${cy+11} ${cx},${cy+11} Q${cx-11},${cy+11} ${cx-12},${cy-3}Z"/>`,
+        `<path d="M${cx-14},${cy-3} Q${cx},${cy-6} ${cx+14},${cy-3}" fill="none" ${S(4)}/>`,dx,dy+4);
+    case 'angry': return irisEye(cx,cy,`<path d="M${out},${cy-7} L${inn},${cy+1} Q${inn},${cy+11} ${cx},${cy+11} Q${out},${cy+11} ${out},${cy-7}Z"/>`,
+        `<path d="M${out-2*side},${cy-8} L${inn+side},${cy+1}" fill="none" ${S(4)}/>`,dx,dy+4,7);
+    case 'wide': return `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="14" fill="#fff" ${S(2.5)}/><circle cx="${cx}" cy="${cy+1}" r="3.5" fill="${C.pupil}"/>`;
+    case 'happy': return `<path d="M${cx-11},${cy+4} Q${cx},${cy-10} ${cx+11},${cy+4}" fill="none" ${S(4)}/>`;
+    case 'closed': return `<path d="M${cx-11},${cy+1} Q${cx},${cy+7} ${cx+11},${cy+1}" fill="none" ${S(3.5)}/>`;
+    case 'cry': return `<path d="M${out},${cy-3} Q${cx},${cy+6} ${inn},${cy-1}" fill="none" ${S(3.5)}/>`;
+    case 'gt': return `<path d="M${cx+8*side},${cy-7} L${cx-8*side},${cy} L${cx+8*side},${cy+7}" fill="none" ${S(3.8)}/>`;
+    case 'dot': return `<circle cx="${cx}" cy="${cy+2}" r="3" fill="${C.pupil}"/>`;
+    case 'star': return `<polygon points="${star(cx,cy+1,13,5.5)}" fill="${C.gold}" ${S(2)}/>`;
+    case 'heart': return `<path d="${heartPath(cx,cy+2,9)}" fill="${C.candy}" ${S(2)}/>`;
+    case 'spiral': return `<ellipse cx="${cx}" cy="${cy}" rx="11" ry="12" fill="#fff" ${S(2)}/><path d="M${cx-1},${cy} a1,1 0 1,1 2,0 a3,3 0 1,1 -6,0 a5,5 0 1,1 10,0 a7,7 0 1,1 -14,0" fill="none" ${S(1.8)}/>`;
+  }
+}
+function brow(cx,y,t,side){
+  if(!t) return '';
+  const o=cx+9*side,i=cx-9*side, st=`fill="none" stroke="${C.brow}" stroke-width="3" stroke-linecap="round"`;
+  if(t==='up') return `<path d="M${cx-9},${y} Q${cx},${y-7} ${cx+9},${y}" ${st}/>`;
+  const m={flat:[o,y,i,y],angry:[o,y-4,i,y+4],sad:[o,y+4,i,y-4]}[t];
+  return `<path d="M${m[0]},${m[1]} L${m[2]},${m[3]}" ${st}/>`;
+}
+function mouth(t){
+  const M=`fill="${C.mouth}" ${S(2.2)}`;
+  switch(t){
+    case 'flat': return `<path d="M94,154 L106,154" fill="none" ${S(2.6)}/>`;
+    case 'smile': return `<path d="M91,151 Q100,159 109,151" fill="none" ${S(2.6)}/>`;
+    case 'grin': return `<path d="M87,148 Q100,150 113,148 Q111,166 100,166 Q89,166 87,148Z" ${M}/><path d="M92,161 Q100,155 108,161 Q104,166 100,166 Q96,166 92,161Z" fill="${C.tongue}"/>`;
+    case 'o': return `<ellipse cx="100" cy="155" rx="5" ry="6" ${M}/>`;
+    case 'bigo': return `<ellipse cx="100" cy="156" rx="7" ry="9" ${M}/>`;
+    case 'frown': return `<path d="M92,157 Q100,150 108,157" fill="none" ${S(2.6)}/>`;
+    case 'wavy': return `<path d="M88,155 q3,-3 6,0 t6,0 t6,0 t6,0" fill="none" ${S(2.4)}/>`;
+    case 'pout': return `<path d="M96,155 Q100,150 104,155" fill="none" ${S(2.6)}/><path d="M121,148 q8,4 0,10" fill="none" ${S(2)}/>`;
+    case 'cat': return `<path d="M90,151 q5,6 10,0 q5,6 10,0" fill="none" ${S(2.6)}/>`;
+    case 'smirk': return `<path d="M92,155 Q103,156 110,148" fill="none" ${S(2.6)}/>`;
+    case 'tri': return `<path d="M90,150 L110,150 L100,166Z" ${M}/>`;
+    case 'teeth': return `<path d="M86,148 L114,148 L110,164 L90,164Z" ${M}/><path d="M87,149 L113,149 L112,154 L88,154Z" fill="#fff"/><path d="M91,163 L109,163 L110,159 L90,159Z" fill="#fff"/>`;
+    case 'sideo': return `<ellipse cx="108" cy="155" rx="3.5" ry="4" ${M}/>`;
+    case 'lolli': return `<path d="M103,158 L124,190" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/><path d="M103,158 L124,190" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="100" cy="155" r="9" fill="${C.candy}" ${S(2.2)}/><path d="M100,155 m-4,0 a4,4 0 1,1 8,0 a3,3 0 1,1 -5,1" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>
+      <ellipse cx="121" cy="186" rx="9" ry="7" fill="${C.skin}" ${S(2.2)}/>`;
+    // visemes
+    case 'vA': return `<path d="M86,147 Q100,145 114,147 Q112,170 100,170 Q88,170 86,147Z" ${M}/><path d="M91,163 Q100,157 109,163 Q105,170 100,170 Q95,170 91,163Z" fill="${C.tongue}"/>`;
+    case 'vI': return `<path d="M86,149 Q100,147 114,149 Q111,159 100,159 Q89,159 86,149Z" ${M}/><path d="M88,150 L112,150 L110,154 L90,154Z" fill="#fff"/>`;
+    case 'vU': return `<ellipse cx="100" cy="155" rx="4" ry="4.5" ${M}/>`;
+    case 'vE': return `<path d="M89,149 Q100,148 111,149 Q109,162 100,162 Q91,162 89,149Z" ${M}/><path d="M90,150 L110,150 L109,153 L91,153Z" fill="#fff"/>`;
+    case 'vO': return `<ellipse cx="100" cy="156" rx="7" ry="9" ${M}/>`;
+  }
+  return '';
+}
+const sparkle=(x,y,r)=>`<path d="M${x},${y-r} Q${x},${y} ${x+r},${y} Q${x},${y} ${x},${y+r} Q${x},${y} ${x-r},${y} Q${x},${y} ${x},${y-r}Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="1.2"/>`;
+const FX={
+  blush:`<g opacity=".75"><ellipse cx="68" cy="151" rx="9" ry="5" fill="${C.blush}"/><ellipse cx="132" cy="151" rx="9" ry="5" fill="${C.blush}"/></g>`,
+  blush2:`<g><ellipse cx="68" cy="151" rx="12" ry="6.5" fill="${C.blush}" opacity=".9"/><ellipse cx="132" cy="151" rx="12" ry="6.5" fill="${C.blush}" opacity=".9"/><path d="M62,153 l3,-5 M68,153 l3,-5 M74,153 l3,-5 M126,153 l3,-5 M132,153 l3,-5 M138,153 l3,-5" stroke="#D9677A" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  sweat:`<path d="M152,80 Q161,96 152,101 Q143,96 152,80Z" fill="${C.tear}" ${S(1.8)}/>`,
+  tears:`<path d="M73,138 Q70,154 75,170 M127,138 Q130,154 125,170" fill="none" stroke="${C.tear}" stroke-width="6" stroke-linecap="round"/>`,
+  zzz:`<g font-family="Fredoka,sans-serif" font-weight="700" fill="${C.accent}" stroke="${C.ink}" stroke-width="1"><text x="146" y="66" font-size="16">z</text><text x="158" y="52" font-size="21">z</text><text x="172" y="36" font-size="26">Z</text></g>`,
+  q:`<text x="160" y="72" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="${C.accent}" stroke="${C.ink}" stroke-width="1.5">?</text>`,
+  ex:`<text x="164" y="70" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#E2574C" stroke="${C.ink}" stroke-width="1.5">!</text>`,
+  vein:`<path d="M140,62 Q146,64 144,56 M152,56 Q150,64 158,62 M158,70 Q150,68 152,78 M144,78 Q146,68 140,70" fill="none" stroke="#E04A4A" stroke-width="3.4" stroke-linecap="round"/>`,
+  sparkle:sparkle(30,60,9)+sparkle(170,56,11)+sparkle(160,30,6),
+  hearts:`<path d="${heartPath(162,54,7)}" fill="${C.candy}" ${S(1.6)}/><path d="${heartPath(176,80,5)}" fill="${C.candy}" ${S(1.4)}/><path d="${heartPath(30,62,6)}" fill="${C.candy}" ${S(1.4)}/>`,
+  notes:`<g font-family="serif" font-weight="700" fill="${C.accent}" stroke="${C.ink}" stroke-width=".8"><text x="156" y="60" font-size="30">♪</text><text x="20" y="70" font-size="26">♫</text><text x="172" y="90" font-size="20">♪</text></g>`,
+  gloom:`<path d="M76,64 v26 M86,60 v32 M96,58 v34 M106,58 v34 M116,60 v32 M126,64 v26" stroke="#6F86D6" stroke-width="2.4" opacity=".6"/>`,
+  dots:`<g><ellipse cx="160" cy="54" rx="22" ry="15" fill="#fff" ${S(2)}/><circle cx="146" cy="74" r="4" fill="#fff" ${S(1.6)}/><circle cx="152" cy="54" r="2.6" fill="${C.ink}"/><circle cx="160" cy="54" r="2.6" fill="${C.ink}"/><circle cx="168" cy="54" r="2.6" fill="${C.ink}"/></g>`,
+  sigh:`<g fill="#fff" ${S(1.6)}><circle cx="128" cy="166" r="5"/><circle cx="137" cy="162" r="6.5"/><circle cx="147" cy="166" r="5"/></g>`,
+  shine:`<path d="M30,96 l8,4 M28,110 l9,0 M30,124 l8,-4 M170,96 l-8,4 M172,110 l-9,0 M170,124 l-8,-4" stroke="${C.gold}" stroke-width="3" stroke-linecap="round"/>`
+};
+
+function headphoneBand(){return `<path d="M33,110 C30,22 170,22 167,110" fill="none" stroke="${C.ink}" stroke-width="12" stroke-linecap="round"/><path d="M33,110 C30,22 170,22 167,110" fill="none" stroke="${C.phone}" stroke-width="7.5" stroke-linecap="round"/>`}
+function cups(){
+  return `<rect x="41" y="110" width="10" height="34" rx="4" fill="${C.pad}" ${S(2)}/><rect x="149" y="110" width="10" height="34" rx="4" fill="${C.pad}" ${S(2)}/>
+  <rect x="19" y="104" width="27" height="46" rx="13" fill="${C.phone}" ${S(2.5)}/><rect x="154" y="104" width="27" height="46" rx="13" fill="${C.phone}" ${S(2.5)}/>
+  <path d="M25,112 q-2,15 0,30 M175,112 q2,15 0,30" fill="none" stroke="#C9CDD2" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="33" cy="127" r="4" fill="${C.accent}" ${S(1.4)}/><circle cx="167" cy="127" r="4" fill="${C.accent}" ${S(1.4)}/>`;
+}
+function head(e={}){
+  const L=76,R=124;
+  return `
+  <path d="M36,142 C24,64 58,30 100,30 C142,30 176,64 164,142 Q100,152 36,142Z" fill="${C.hairS}" ${S(2.5)}/>
+  <path d="M44,118 C44,80 156,80 156,118 C156,150 128,168 100,168 C72,168 44,150 44,118Z" fill="${C.skin}" ${S(3)}/>
+  <path d="M38,136 C28,70 56,34 100,34 C144,34 172,70 162,136 L157,120 L149,123 L143,109 L135,121 L127,107 L118,119 L109,105 L100,119 L91,105 L82,119 L73,107 L65,121 L57,109 L51,123 L43,120 Z" fill="${C.hair}" ${S(3)}/>
+  <path d="M100,42 Q96,70 100,94 M78,46 Q70,70 76,94 M122,46 Q130,70 124,94 M60,58 Q52,80 58,98 M140,58 Q148,80 142,98" fill="none" stroke="${C.ink}" stroke-width="1.3" opacity=".35"/>
+  ${headphoneBand()}${cups()}
+  ${brow(L,112,e.bl??e.b??'flat',-1)}${brow(R,112,e.br??e.b??'flat',1)}
+  ${e.ef?FX[e.ef]:''}
+  ${[[L,e.el??e.e??'half',-1],[R,e.er??e.e??'half',1]].map(([x,t,s])=>`<g transform="translate(${x},${EY}) scale(1.22) translate(${-x},${-EY})">${eye(x,EY,t,s,e.eo||{})}</g>`).join('')}
+  <path d="M100,146 l-2,5 l3,0" fill="none" stroke="${C.ink}" stroke-width="1.4" opacity=".5" stroke-linecap="round"/>
+  <g transform="translate(0,3)">${mouth(e.m??'flat')}</g>
+  ${(e.fx||[]).filter(k=>k!==e.ef).map(k=>FX[k]).join('')}`;
+}
+
+function bodyFront(){
+  return `
+  <rect x="90" y="158" width="20" height="24" fill="${C.skin}" ${S(2.5)}/>
+  <path d="M60,260 L140,260 L136,312 L104,312 L100,280 L96,312 L64,312Z" fill="${C.pants}" ${S(2.5)}/>
+  <ellipse cx="80" cy="317" rx="20" ry="9" fill="${C.shoe}" ${S(2.5)}/><ellipse cx="120" cy="317" rx="20" ry="9" fill="${C.shoe}" ${S(2.5)}/>
+  <path d="M62,322 h36 M102,322 h36" stroke="#B9BEC5" stroke-width="2.2"/>
+  <path d="M64,184 Q100,176 136,184 L142,262 Q100,270 58,262 Z" fill="${C.hood}" ${S(2.5)}/>
+  <path d="M86,236 L114,236 L117,256 L83,256Z" fill="none" stroke="${C.ink}" stroke-width="1.6" opacity=".45"/>
+  <path d="M64,184 Q76,180 84,182 L86,265 Q70,265 58,262 Z" fill="${C.jacket}" ${S(2.5)}/>
+  <path d="M136,184 Q124,180 116,182 L114,265 Q130,265 142,262 Z" fill="${C.jacket}" ${S(2.5)}/>
+  <path d="M70,184 Q100,208 130,184 Q124,170 100,170 Q76,170 70,184Z" fill="${C.hood}" ${S(2.5)}/>
+  <path d="M94,196 L92,220 M106,196 L108,220" stroke="${C.ink}" stroke-width="4.4" stroke-linecap="round"/><path d="M94,196 L92,220 M106,196 L108,220" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M64,186 Q46,196 42,246 L60,250 Q62,220 72,204Z" fill="${C.jacket}" ${S(2.5)}/>
+  <path d="M136,186 Q154,196 158,246 L140,250 Q138,220 128,204Z" fill="${C.jacket}" ${S(2.5)}/>
+  <circle cx="51" cy="256" r="10" fill="${C.skin}" ${S(2.5)}/><circle cx="149" cy="256" r="10" fill="${C.skin}" ${S(2.5)}/>
+  <circle cx="125" cy="204" r="4.5" fill="${C.accent}" ${S(1.6)}/>`;
+}
+function bodyBack(){
+  return `
+  <rect x="90" y="158" width="20" height="24" fill="${C.skin}" ${S(2.5)}/>
+  <path d="M60,260 L140,260 L136,312 L104,312 L100,280 L96,312 L64,312Z" fill="${C.pants}" ${S(2.5)}/>
+  <ellipse cx="80" cy="317" rx="20" ry="9" fill="${C.shoe}" ${S(2.5)}/><ellipse cx="120" cy="317" rx="20" ry="9" fill="${C.shoe}" ${S(2.5)}/>
+  <path d="M64,184 Q100,176 136,184 L142,262 Q100,270 58,262 Z" fill="${C.jacket}" ${S(2.5)}/>
+  <path d="M100,186 L100,262" stroke="#4A4F57" stroke-width="1.6"/>
+  <path d="M72,180 Q100,172 128,180 L122,222 Q100,234 78,222Z" fill="${C.hood}" ${S(2.5)}/>
+  <path d="M84,186 Q100,214 116,186" fill="none" stroke="${C.ink}" stroke-width="1.6" opacity=".5"/>
+  <path d="M64,186 Q46,196 42,246 L60,250 Q62,220 72,204Z" fill="${C.jacket}" ${S(2.5)}/>
+  <path d="M136,186 Q154,196 158,246 L140,250 Q138,220 128,204Z" fill="${C.jacket}" ${S(2.5)}/>
+  <circle cx="51" cy="256" r="10" fill="${C.skin}" ${S(2.5)}/><circle cx="149" cy="256" r="10" fill="${C.skin}" ${S(2.5)}/>
+  <path d="M38,144 C26,66 58,32 100,32 C142,32 174,66 162,144 Q130,160 100,160 Q70,160 38,144Z" fill="${C.hair}" ${S(3)}/>
+  <path d="M100,40 Q104,100 100,156 M76,44 Q70,100 74,154 M124,44 Q130,100 126,154 M56,64 Q48,110 56,148 M144,64 Q152,110 144,148" fill="none" stroke="${C.ink}" stroke-width="1.3" opacity=".35"/>
+  ${headphoneBand()}${cups()}`;
+}
+document.getElementById('front').innerHTML=bodyFront()+head({e:'half',m:'flat'});
+document.getElementById('back').innerHTML=bodyBack();
+
+const PAL=[['Rambut',C.hair],['Rambut bayangan',C.hairS],['Kulit',C.skin],['Iris',C.iris],['Headphone',C.phone],['Bantalan',C.pad],
+  ['Hoodie',C.hood],['Jaket',C.jacket],['Celana',C.pants],['Permen',C.candy],['Aksen tosca',C.accent],['Outline',C.ink]];
+document.getElementById('pal').innerHTML=PAL.map(([n,c])=>`<div class="sw"><i style="background:${c}"></i><div><b>${n}</b><code>${c}</code></div></div>`).join('');
+
+const EX=[
+ ['Ngemut permen','Signature. Intro & outro tiap video.',{e:'half',m:'lolli'}],
+ ['Datar','Default narasi, gaya cuek.',{e:'half',m:'flat'}],
+ ['Senyum tipis','Setuju, kasih tips ringan.',{e:'half',m:'smile',fx:['blush']}],
+ ['Ketawa','Punchline, momen lucu.',{e:'happy',b:'up',m:'grin'}],
+ ['Senang banget','Kabar baik, hasil keren.',{e:'happy',b:'up',m:'grin',fx:['blush','sparkle']}],
+ ['Kaget','Hook: fakta mengejutkan.',{e:'wide',b:'up',m:'o',fx:['ex']}],
+ ['Syok berat','Plot twist, angka gila.',{e:'wide',b:'up',m:'tri',fx:['gloom','sweat']}],
+ ['Marah','Bahas hal yang bikin emosi.',{e:'angry',b:'angry',m:'teeth',fx:['vein']}],
+ ['Kesel','Kesalahan umum, "jangan gini".',{e:'half',b:'angry',m:'wavy',fx:['vein']}],
+ ['Sedih','Cerita gagal, momen haru.',{e:'teary',b:'sad',m:'frown'}],
+ ['Nangis','Lebay comedic sad.',{e:'cry',b:'sad',m:'tri',fx:['tears']}],
+ ['Malu','Dipuji, salah tingkah.',{e:'half',b:'sad',m:'wavy',eo:{dx:5},fx:['blush2','sweat']}],
+ ['Bingung','Pertanyaan pembuka.',{e:'open',bl:'up',br:'sad',m:'wavy',fx:['q']}],
+ ['Mikir','Jeda sebelum jawaban.',{e:'open',b:'flat',m:'sideo',eo:{dx:4,dy:-5},fx:['dots']}],
+ ['Smug','Pamer trik, "gampang kok".',{e:'half',bl:'flat',br:'up',m:'smirk'}],
+ ['Lirik sinis','Nyindir, komentar pedas.',{e:'half',b:'angry',m:'flat',eo:{dx:-5}}],
+ ['Ngantuk','Topik membosankan.',{e:'closed',b:'sad',m:'o',fx:['zzz']}],
+ ['Ngambek','Protes imut.',{e:'half',b:'angry',m:'pout',fx:['blush']}],
+ ['Kagum','Reveal hasil / produk.',{e:'star',b:'up',m:'o',fx:['sparkle']}],
+ ['Jatuh cinta','Rekomendasi favorit.',{e:'heart',b:'up',m:'smile',fx:['hearts','blush']}],
+ ['Pusing','Materi rumit / overload.',{e:'spiral',b:'sad',m:'wavy',fx:['sweat']}],
+ ['Gemes ><','Reaksi lucu, "aduh".',{e:'gt',b:'sad',m:'tri',fx:['blush','sweat']}],
+ ['Vibing musik','Transisi / background lagu.',{e:'happy',b:'flat',m:'cat',fx:['notes']}],
+ ['Speechless','Diam, gak bisa berkata-kata.',{e:'dot',b:'flat',m:'flat',fx:['sweat','sigh']}],
+];
+document.getElementById('expr').innerHTML=EX.map(([n,h,e],i)=>`<div class="fig"><span class="num">E${String(i+1).padStart(2,'0')}</span><svg viewBox="12 18 176 176" role="img" aria-label="${n}">${head(e)}</svg><span class="cap">${n}</span><span class="hint">${h}</span></div>`).join('');
+
+const VIS=[['Tutup','M, B, P','flat'],['A','"ah"','vA'],['I','"ii"','vI'],['U','"uu"','vU'],['E','"eh"','vE'],['O','"oh"','vO']];
+document.getElementById('vis').innerHTML=VIS.map(([n,h,m])=>`<div class="fig"><svg viewBox="12 18 176 176" role="img" aria-label="Mulut ${n}">${head({e:'half',m})}</svg><span class="cap">${n}</span><span class="hint">${h}</span></div>`).join('');
+</script>

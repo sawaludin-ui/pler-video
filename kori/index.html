@@ -1,0 +1,120 @@
+<title>Kori Character Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: studio gelap satu tampilan (sesuai render vinyl) — hero + info, turnaround, grid ekspresi, palet */
+:root{
+  --bg:#0E0E11; --panel:#17171B; --line:#2A2A31; --fg:#F1F1F3; --muted:#A3A3AE; --accent:#2AB7A9; --rim:#E2493A; color-scheme:dark;
+  --f-display:"Fredoka","Baloo 2",system-ui,sans-serif; --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.hero img{width:100%;border-radius:18px;border:1px solid var(--line);display:block;box-shadow:0 0 80px rgba(226,73,58,.12)}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:6px 0 12px}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 20px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:.92rem}
+dt{color:var(--muted)} dd{margin:0;font-weight:700}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.6rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px;max-width:65ch}
+.turn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.turn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);background:#E9E9EC}
+figcaption{font-family:var(--f-display);font-weight:600;font-size:1rem}
+figcaption small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.num{font-family:var(--f-mono);font-size:.72rem;color:var(--accent)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.sw{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.sw i{width:40px;height:40px;border-radius:9px;flex:none;border:1px solid rgba(255,255,255,.15)}
+.sw b{display:block;font-size:.88rem} .sw code{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.files{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.9rem}
+.files code{font-family:var(--f-mono);font-size:.82rem;color:var(--accent)}
+.files ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+</style>
+
+<div class="wrap">
+  <section class="hero">
+    <img src="kori-hero.jpg" alt="Kori, figur vinyl chibi memegang lolipop pink" width="896" height="1200">
+    <div>
+      <span class="eyebrow">KR-01 · Vinyl Edition</span>
+      <h1>Kori</h1>
+      <p class="lead">Karakter chibi gaya figur vinyl untuk semua konten video. Cuek, kalem, selalu pakai headphone dan ngemut permen.</p>
+      <p><a href="kori-3d.html">Buka model Blender v3 interaktif</a> · <a href="kori-v3-comparison.png">Konsep / sebelum / revisi</a></p>
+      <dl>
+        <dt>Proporsi</dt><dd>Chibi 2 kepala</dd>
+        <dt>Material</dt><dd>PVC glossy &amp; satin</dd>
+        <dt>Rambut</dt><dd>Bowl cut platinum, poni bergerigi menutup alis</dd>
+        <dt>Mata</dt><dd>Setengah terbuka, biru keabuan</dd>
+        <dt>Outfit</dt><dd>Hoodie abu, jaket hitam terbuka, celana navy, sneakers putih</dd>
+        <dt>Aksesori</dt><dd>Headphone putih (titik tosca), pin tosca, lolipop pink</dd>
+        <dt>Lighting khas</dt><dd>Studio gelap, rim light merah</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Turnaround</h2>
+    <p class="sub">Empat sudut pandang untuk menjaga desain tetap sama di setiap video, atau sebagai input image-to-3D.</p>
+    <div class="turn">
+      <figure><img src="turnaround/01-depan.png" alt="Kori tampak depan"><figcaption>Depan</figcaption></figure>
+      <figure><img src="turnaround/02-tiga-perempat.png" alt="Kori tampak tiga perempat"><figcaption>3/4</figcaption></figure>
+      <figure><img src="turnaround/03-samping.png" alt="Kori tampak samping"><figcaption>Samping</figcaption></figure>
+      <figure><img src="turnaround/04-belakang.png" alt="Kori tampak belakang"><figcaption>Belakang</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ekspresi</h2>
+    <p class="sub">12 ekspresi, masing-masing sudah jadi file terpisah dan siap dipakai sebagai frame awal untuk AI video atau langsung di editing.</p>
+    <div class="grid" id="ex"></div>
+  </section>
+
+  <section>
+    <h2>Palet warna</h2>
+    <p class="sub">Dipakai untuk menjaga warna tetap konsisten saat generate gambar atau video baru.</p>
+    <div class="pal">
+      <div class="sw"><i style="background:#E5E2D7"></i><div><b>Rambut platinum</b><code>#E5E2D7</code></div></div>
+      <div class="sw"><i style="background:#F3F4F6"></i><div><b>Headphone &amp; sepatu</b><code>#F3F4F6</code></div></div>
+      <div class="sw"><i style="background:#2AB7A9"></i><div><b>Aksen tosca</b><code>#2AB7A9</code></div></div>
+      <div class="sw"><i style="background:#E86FA2"></i><div><b>Lolipop</b><code>#E86FA2</code></div></div>
+      <div class="sw"><i style="background:#C4C7CC"></i><div><b>Hoodie</b><code>#C4C7CC</code></div></div>
+      <div class="sw"><i style="background:#191A1E"></i><div><b>Jaket</b><code>#191A1E</code></div></div>
+      <div class="sw"><i style="background:#1D2538"></i><div><b>Celana</b><code>#1D2538</code></div></div>
+      <div class="sw"><i style="background:#64798F"></i><div><b>Iris mata</b><code>#64798F</code></div></div>
+    </div>
+  </section>
+
+  <section class="files">
+    <b>File di folder proyek <code>kori/</code></b>
+    <ul>
+      <li><code>kori-hero.jpg</code> · pose utama full body</li>
+      <li><code>ekspresi/01-datar-bosan.png</code> sampai <code>12-pusing.png</code> · 12 ekspresi terpisah</li>
+      <li><code>turnaround/01-depan.png</code> sampai <code>04-belakang.png</code> · 4 sudut pandang</li>
+      <li><code>kori-expression-sheet.jpg</code>, <code>kori-turnaround-sheet.jpg</code> · sheet utuh</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const EX=[
+ ['01-datar-bosan','Datar / bosan','Default narasi, gaya cuek.'],
+ ['02-senyum-tipis','Senyum tipis','Setuju, kasih tips ringan.'],
+ ['03-ketawa','Ketawa','Punchline, momen lucu.'],
+ ['04-kaget','Kaget','Hook: fakta mengejutkan.'],
+ ['05-marah','Marah','Bahas hal yang bikin emosi.'],
+ ['06-sedih-nangis','Sedih','Cerita gagal, momen haru.'],
+ ['07-malu','Malu','Dipuji, salah tingkah.'],
+ ['08-bingung','Bingung','Pertanyaan pembuka.'],
+ ['09-smug','Smug','Pamer trik, "gampang kok".'],
+ ['10-ngantuk','Ngantuk','Topik membosankan.'],
+ ['11-kagum-mata-bintang','Kagum','Reveal hasil / produk.'],
+ ['12-pusing','Pusing','Materi rumit / overload.'],
+];
+document.getElementById('ex').innerHTML=EX.map(([f,n,h],i)=>`<figure><img src="ekspresi/${f}.png" alt="Kori ekspresi ${n}" width="300" height="298" loading="lazy"><figcaption><span class="num">E${String(i+1).padStart(2,'0')}</span> ${n}<small>${h}</small></figcaption></figure>`).join('');
+</script>

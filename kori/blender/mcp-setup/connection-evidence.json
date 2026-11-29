@@ -1,0 +1,146 @@
+{
+  "checked_at_wib": "2026-11-30 03:01:29 +07:00",
+  "endpoint": "127.0.0.1:9876",
+  "pid": 8492,
+  "scene": {
+    "status": "success",
+    "result": {
+      "name": "Scene",
+      "object_count": 80,
+      "objects": [
+        {
+          "name": "Kori_Head",
+          "type": "MESH",
+          "location": [
+            0,
+            0,
+            1.51
+          ]
+        },
+        {
+          "name": "Kori_HairCap",
+          "type": "MESH",
+          "location": [
+            0,
+            0,
+            0.23
+          ]
+        },
+        {
+          "name": "Kori_Hair",
+          "type": "MESH",
+          "location": [
+            0,
+            0,
+            0.23
+          ]
+        },
+        {
+          "name": "Kori_Cup",
+          "type": "MESH",
+          "location": [
+            -0.57,
+            0.03,
+            1.34
+          ]
+        },
+        {
+          "name": "Kori_CupPlate",
+          "type": "MESH",
+          "location": [
+            -0.63,
+            0.03,
+            1.34
+          ]
+        },
+        {
+          "name": "Kori_Cushion",
+          "type": "MESH",
+          "location": [
+            -0.5,
+            0.03,
+            1.34
+          ]
+        },
+        {
+          "name": "Kori_CushionFabric",
+          "type": "MESH",
+          "location": [
+            -0.49,
+            0.03,
+            1.34
+          ]
+        },
+        {
+          "name": "Kori_TealDot",
+          "type": "MESH",
+          "location": [
+            -0.62,
+            -0.12,
+            1.37
+          ]
+        },
+        {
+          "name": "Kori_Slider",
+          "type": "MESH",
+          "location": [
+            -0.54,
+            0.03,
+            1.54
+          ]
+        },
+        {
+          "name": "Kori_Cup.001",
+          "type": "MESH",
+          "location": [
+            0.57,
+            0.03,
+            1.34
+          ]
+        }
+      ],
+      "materials_count": 16
+    }
+  },
+  "addon": {
+    "status": "success",
+    "result": {
+      "name": "MCP for Blender",
+      "addon_version": [
+        2,
+        0
+      ],
+      "protocol_version": 17,
+      "capabilities": [
+        "bpy_api_lookup",
+        "describe_node_type",
+        "drain_human_activity",
+        "execute_code",
+        "get_addon_info",
+        "get_object_info",
+        "get_scene_info",
+        "get_telemetry_consent",
+        "get_viewport_screenshot",
+        "get_world_state_snapshot",
+        "list_scene_items",
+        "pick_viewport_object",
+        "set_telemetry_consent"
+      ],
+      "blender_version": "4.5.17 LTS",
+      "premium_generators": [],
+      "premium_media": []
+    }
+  },
+  "telemetry": {
+    "status": "success",
+    "result": {
+      "consent": false
+    }
+  },
+  "ping": {
+    "status": "success",
+    "result": {
+      "pong": true
+    }
+  }
+}

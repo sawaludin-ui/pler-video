@@ -1,0 +1,397 @@
+<title>Ruki 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: panggung studio gelap (gaya vinyl toy) di atas, kontrol ekspresi di bawah */
+:root{
+  --bg:#EEF1F4; --panel:#FFFFFF; --line:#D6DCE2; --fg:#1E242A; --muted:#5E6A75; --accent:#E2493A; --accent-fg:#FFFFFF; --chip:#F2F4F6;
+  --f-display:"Fredoka","Baloo 2",system-ui,sans-serif; --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111316;--panel:#1A1D22;--line:#2A2F36;--fg:#E9ECEF;--muted:#9BA4AD;--accent:#FF6B5B;--accent-fg:#1A0E0C;--chip:#22262C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111316;--panel:#1A1D22;--line:#2A2F36;--fg:#E9ECEF;--muted:#9BA4AD;--accent:#FF6B5B;--accent-fg:#1A0E0C;--chip:#22262C;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.9rem,5vw,2.8rem);margin:0;line-height:1}
+h1 small{display:block;font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sub{color:var(--muted);margin:0;max-width:60ch;font-size:.92rem}
+.stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 75% 20%,#3B1210 0%,#160B0B 45%,#09090B 100%);aspect-ratio:16/10;max-height:660px;width:100%;max-width:100%}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(255,60,40,.12)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.badge{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-family:var(--f-display);font-weight:600;padding:4px 12px;border-radius:999px;font-size:.95rem;z-index:1}
+.status[hidden]{display:none}
+.status{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:1.1rem;text-align:center;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:700;font-size:.88rem;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.primary,button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+h2{font-family:var(--f-display);font-weight:600;font-size:1.2rem;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{background:var(--chip);font-weight:600;padding:6px 11px;border-radius:999px}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+@media (max-width:600px){.stage{aspect-ratio:3/4}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1><small>Model 3D · vinyl toy v2</small>Ruki</h1>
+    <p class="sub">Gaya figur vinyl: rambut dipahat tebal, plastik mengkilap, cahaya studio dengan rim merah. Geser untuk memutar, scroll/pinch untuk zoom.</p>
+  </header>
+
+  <div class="stage" id="stage"><div class="status" id="status">Memuat model…</div><span class="badge" id="badge">Datar</span></div>
+
+  <div class="bar">
+    <button id="talk" class="primary">Demo bicara</button>
+    <button id="camClose" aria-pressed="true">Close-up</button>
+    <button id="camFull" aria-pressed="false">Seluruh badan</button>
+    <button id="spin" aria-pressed="false">Putar otomatis</button>
+    <button id="blink" aria-pressed="true">Kedip otomatis</button>
+  </div>
+
+  <section>
+    <h2>Ekspresi</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+  <p class="note">Versi .glb model ini (ruki.glb) ada di folder proyek untuk diimpor ke Unity, Blender, atau tool lain.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+/* ================= 2D face print (decal) ================= */
+const C={ink:'#1E1714',hair:'#EDD290',skin:'#F5C9A8',iris:'#55799A',irisL:'#8FB3CF',pupil:'#1C2733',brow:'#7A6236',
+  phone:'#F3F3F1',pad:'#1E1F23',hood:'#C3C6CC',jacket:'#202226',pants:'#2F3647',shoe:'#F7F7F5',candy:'#FF6F8E',
+  accent:'#3FB5AA',blush:'#FF9AA8',mouth:'#5E1E24',tongue:'#F07C86',tear:'#8EC9EE',gold:'#F6C945'};
+let uid=0;
+const S=(w=3)=>`stroke="${C.ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const EY=134;
+function irisEye(cx,cy,shape,lid,dx,dy,r=10.5,side=1){const id='ce'+(uid++);
+  return `<clipPath id="${id}">${shape}</clipPath>${shape.replace('/>',` fill="#fff"/>`)}
+  <g clip-path="url(#${id})"><circle cx="${cx+dx}" cy="${cy+dy}" r="${r}" fill="${C.iris}"/><circle cx="${cx+dx}" cy="${cy+dy+r*.35}" r="${r*.72}" fill="${C.irisL}" opacity=".55"/>
+  <circle cx="${cx+dx}" cy="${cy+dy}" r="${r*.52}" fill="${C.pupil}"/><circle cx="${cx+dx}" cy="${cy+dy-r*.55}" r="${r}" fill="${C.pupil}" opacity=".35"/>
+  <ellipse cx="${cx+dx+r*.38}" cy="${cy+dy-r*.38}" rx="${r*.36}" ry="${r*.3}" fill="#fff"/><circle cx="${cx+dx-r*.4}" cy="${cy+dy+r*.45}" r="${r*.14}" fill="#fff"/></g>${lid}`;}
+function lash(cx,cy,side,top){/* thick printed upper lash with outer flick */
+  const o=cx+15*side;return `<path d="M${cx-13*side},${cy-1} Q${cx},${top} ${o},${cy-4} L${o+4*side},${cy-8}" fill="none" ${S(5.5)}/>`;}
+function star(x,y,R,r){let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;p.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1))}return p.join(' ')}
+function heartPath(x,y,s){return `M${x},${y+s*.9} C${x-s*1.6},${y} ${x-s*.9},${y-s*1.1} ${x},${y-s*.35} C${x+s*.9},${y-s*1.1} ${x+s*1.6},${y} ${x},${y+s*.9}Z`}
+function eye(cx,cy,t,side,o={}){const dx=o.dx||0,dy=o.dy||0,out=cx+13*side,inn=cx-13*side;
+  switch(t){
+    case 'open': case 'teary': {let s=irisEye(cx,cy,`<ellipse cx="${cx}" cy="${cy}" rx="12.5" ry="14"/>`,lash(cx,cy,side,cy-19),dx,dy+1);
+      if(t==='teary') s+=`<path d="M${cx-11},${cy+10} Q${cx},${cy+16} ${cx+11},${cy+10}" fill="none" stroke="${C.tear}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx-5}" cy="${cy+6}" r="2.4" fill="#fff"/>`;return s;}
+    case 'half': return irisEye(cx,cy,`<path d="M${cx-13},${cy-3} Q${cx},${cy-5} ${cx+13},${cy-3} Q${cx+12.5},${cy+13} ${cx},${cy+13} Q${cx-12.5},${cy+13} ${cx-13},${cy-3}Z"/>`,
+        `<path d="M${cx-14*side},${cy-2} Q${cx},${cy-6} ${cx+15*side},${cy-4} L${cx+19*side},${cy-7}" fill="none" ${S(5.5)}/>`,dx,dy+5);
+    case 'angry': return irisEye(cx,cy,`<path d="M${out},${cy-8} L${inn},${cy+1} Q${inn},${cy+13} ${cx},${cy+13} Q${out},${cy+13} ${out},${cy-8}Z"/>`,
+        `<path d="M${out+3*side},${cy-10} L${inn+side},${cy+1}" fill="none" ${S(5.5)}/>`,dx,dy+5,9.5);
+    case 'wide': return `<ellipse cx="${cx}" cy="${cy}" rx="13" ry="15.5" fill="#fff" ${S(3)}/><circle cx="${cx}" cy="${cy+1}" r="4.5" fill="${C.pupil}"/><circle cx="${cx+1.5}" cy="${cy-.5}" r="1.3" fill="#fff"/>`;
+    case 'happy': return `<path d="M${cx-12},${cy+5} Q${cx},${cy-11} ${cx+12},${cy+5}" fill="none" ${S(5.5)}/>`;
+    case 'closed': return `<path d="M${cx-12},${cy+1} Q${cx},${cy+8} ${cx+12},${cy+1}" fill="none" ${S(5)}/><path d="M${cx+12*side},${cy+1} l${4*side},-3" fill="none" ${S(4)}/>`;
+    case 'cry': return `<path d="M${out},${cy-3} Q${cx},${cy+7} ${inn},${cy-1}" fill="none" ${S(5)}/>`;
+    case 'gt': return `<path d="M${cx+9*side},${cy-8} L${cx-9*side},${cy} L${cx+9*side},${cy+8}" fill="none" ${S(5)}/>`;
+    case 'dot': return `<ellipse cx="${cx}" cy="${cy+2}" rx="3.5" ry="4.5" fill="${C.pupil}"/>`;
+    case 'star': return `<polygon points="${star(cx,cy+1,15,6.5)}" fill="${C.gold}" ${S(2.4)}/>`;
+    case 'heart': return `<path d="${heartPath(cx,cy+2,10.5)}" fill="${C.candy}" ${S(2.4)}/><ellipse cx="${cx-4}" cy="${cy-3}" rx="2.5" ry="1.8" fill="#fff" opacity=".8"/>`;
+    case 'spiral': return `<ellipse cx="${cx}" cy="${cy}" rx="12.5" ry="14" fill="#fff" ${S(2.4)}/><path d="M${cx-1},${cy} a1,1 0 1,1 2,0 a3,3 0 1,1 -6,0 a5,5 0 1,1 10,0 a7.5,7.5 0 1,1 -15,0" fill="none" ${S(2)}/>`;
+  }}
+function brow(cx,y,t,side){if(!t)return'';const o=cx+10*side,i=cx-10*side,st=`fill="none" stroke="${C.brow}" stroke-width="4.2" stroke-linecap="round"`;
+  if(t==='up')return `<path d="M${cx-10},${y} Q${cx},${y-8} ${cx+10},${y}" ${st}/>`;const m={flat:[o,y-1,i,y+1],angry:[o,y-5,i,y+4],sad:[o,y+4,i,y-5]}[t];
+  return `<path d="M${m[0]},${m[1]} Q${cx},${(m[1]+m[3])/2-2} ${m[2]},${m[3]}" ${st}/>`;}
+function mouth(t){const M=`fill="${C.mouth}" ${S(2.4)}`;
+  switch(t){
+    case 'flat': return `<path d="M95,154 Q100,155 105,154" fill="none" ${S(3)}/>`;
+    case 'smile': return `<path d="M92,151 Q100,159 108,151" fill="none" ${S(3)}/>`;
+    case 'grin': return `<path d="M88,148 Q100,150 112,148 Q110,166 100,166 Q90,166 88,148Z" ${M}/><path d="M92,161 Q100,155 108,161 Q104,166 100,166 Q96,166 92,161Z" fill="${C.tongue}"/>`;
+    case 'o': case 'lolli': return `<ellipse cx="100" cy="155" rx="5.5" ry="6.5" ${M}/><ellipse cx="100" cy="158" rx="3.5" ry="2.5" fill="${C.tongue}"/>`;
+    case 'frown': return `<path d="M93,157 Q100,151 107,157" fill="none" ${S(3)}/>`;
+    case 'wavy': return `<path d="M89,155 q2.75,-3 5.5,0 t5.5,0 t5.5,0 t5.5,0" fill="none" ${S(2.8)}/>`;
+    case 'pout': return `<path d="M96,155 Q100,150 104,155" fill="none" ${S(3)}/>`;
+    case 'cat': return `<path d="M91,151 q4.5,6 9,0 q4.5,6 9,0" fill="none" ${S(3)}/>`;
+    case 'smirk': return `<path d="M93,155 Q103,156 109,148" fill="none" ${S(3)}/>`;
+    case 'tri': return `<path d="M90,150 Q100,148 110,150 L101,166 Q100,167 99,166Z" ${M}/><ellipse cx="100" cy="161" rx="3.5" ry="2.5" fill="${C.tongue}"/>`;
+    case 'teeth': return `<path d="M87,148 L113,148 L109,164 L91,164Z" ${M}/><path d="M88,149 L112,149 L111,154 L89,154Z" fill="#fff"/><path d="M92,163 L108,163 L109,159 L91,159Z" fill="#fff"/>`;
+    case 'sideo': return `<ellipse cx="107" cy="155" rx="3.5" ry="4" ${M}/>`;
+    case 'vA': return `<path d="M87,147 Q100,145 113,147 Q111,169 100,169 Q89,169 87,147Z" ${M}/><path d="M92,162 Q100,157 108,162 Q105,169 100,169 Q95,169 92,162Z" fill="${C.tongue}"/>`;
+    case 'vI': return `<path d="M87,149 Q100,147 113,149 Q110,159 100,159 Q90,159 87,149Z" ${M}/><path d="M89,150 L111,150 L109,154 L91,154Z" fill="#fff"/>`;
+    case 'vU': return `<ellipse cx="100" cy="155" rx="4" ry="4.5" ${M}/>`;
+    case 'vE': return `<path d="M90,149 Q100,148 110,149 Q108,161 100,161 Q92,161 90,149Z" ${M}/><path d="M91,150 L109,150 L108,153 L92,153Z" fill="#fff"/>`;
+    case 'vO': return `<ellipse cx="100" cy="156" rx="7" ry="9" ${M}/><ellipse cx="100" cy="161" rx="4" ry="3" fill="${C.tongue}"/>`;
+  } return '';}
+const sparkle=(x,y,r)=>`<path d="M${x},${y-r} Q${x},${y} ${x+r},${y} Q${x},${y} ${x},${y+r} Q${x},${y} ${x-r},${y} Q${x},${y} ${x},${y-r}Z" fill="${C.gold}" stroke="${C.ink}" stroke-width="1.2"/>`;
+const FACEFX={
+  blush:`<g opacity=".6"><ellipse cx="66" cy="152" rx="10" ry="5.5" fill="${C.blush}"/><ellipse cx="134" cy="152" rx="10" ry="5.5" fill="${C.blush}"/></g>`,
+  blush2:`<g><ellipse cx="66" cy="152" rx="13" ry="7" fill="${C.blush}" opacity=".85"/><ellipse cx="134" cy="152" rx="13" ry="7" fill="${C.blush}" opacity=".85"/><path d="M60,154 l3,-5 M66,154 l3,-5 M72,154 l3,-5 M128,154 l3,-5 M134,154 l3,-5 M140,154 l3,-5" stroke="#D9677A" stroke-width="1.6" stroke-linecap="round"/></g>`,
+  tears:`<path d="M71,144 Q68,158 73,172 M129,144 Q132,158 127,172" fill="none" stroke="${C.tear}" stroke-width="6.5" stroke-linecap="round"/>`
+};
+const T='font-family="Fredoka,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700"';
+const SPRITEFX={
+  sweat:`<path d="M156,70 Q165,86 156,91 Q147,86 156,70Z" fill="${C.tear}" ${S(1.8)}/>`,
+  zzz:`<g ${T} fill="${C.accent}" stroke="${C.ink}" stroke-width="1"><text x="146" y="56" font-size="16">z</text><text x="158" y="42" font-size="21">z</text><text x="172" y="26" font-size="26">Z</text></g>`,
+  q:`<text x="160" y="60" ${T} font-size="40" fill="${C.accent}" stroke="${C.ink}" stroke-width="1.5">?</text>`,
+  ex:`<text x="164" y="60" ${T} font-size="40" fill="#E2574C" stroke="${C.ink}" stroke-width="1.5">!</text>`,
+  vein:`<path d="M146,46 Q152,48 150,40 M158,40 Q156,48 164,46 M164,54 Q156,52 158,62 M150,62 Q152,52 146,54" fill="none" stroke="#E04A4A" stroke-width="3.4" stroke-linecap="round"/>`,
+  sparkle:sparkle(24,50,9)+sparkle(176,46,11)+sparkle(164,20,6),
+  hearts:`<path d="${heartPath(166,44,7)}" fill="${C.candy}" ${S(1.6)}/><path d="${heartPath(180,70,5)}" fill="${C.candy}" ${S(1.4)}/><path d="${heartPath(24,52,6)}" fill="${C.candy}" ${S(1.4)}/>`,
+  notes:`<g font-family="serif" font-weight="700" fill="${C.accent}" stroke="${C.ink}" stroke-width=".8"><text x="160" y="50" font-size="30">♪</text><text x="14" y="60" font-size="26">♫</text><text x="176" y="80" font-size="20">♪</text></g>`,
+  gloom:`<path d="M76,40 v22 M86,36 v28 M96,34 v30 M106,34 v30 M116,36 v28 M126,40 v22" stroke="#6F86D6" stroke-width="2.4" opacity=".75"/>`,
+  dots:`<g><ellipse cx="164" cy="44" rx="22" ry="15" fill="#fff" ${S(2)}/><circle cx="150" cy="64" r="4" fill="#fff" ${S(1.6)}/><circle cx="156" cy="44" r="2.6" fill="${C.ink}"/><circle cx="164" cy="44" r="2.6" fill="${C.ink}"/><circle cx="172" cy="44" r="2.6" fill="${C.ink}"/></g>`,
+  sigh:`<g fill="#fff" ${S(1.6)}><circle cx="128" cy="168" r="5"/><circle cx="137" cy="164" r="6.5"/><circle cx="147" cy="168" r="5"/></g>`
+};
+function browSVG(e){return `${brow(75,113,e.bl??e.b??'flat',-1)}${brow(125,113,e.br??e.b??'flat',1)}`}
+function faceSVG(e){const L=75,R=125;
+  return `${[[L,e.el??e.e??'half',-1],[R,e.er??e.e??'half',1]].map(([x,t,s])=>`<g transform="translate(${x},${EY}) scale(1.18) translate(${-x},${-EY})">${eye(x,EY,t,s,e.eo||{})}</g>`).join('')}
+  <g transform="translate(0,3)">${mouth(e.m??'flat')}</g>
+  ${(e.fx||[]).filter(k=>FACEFX[k]).map(k=>FACEFX[k]).join('')}`;}
+function fxSVG(e){return (e.fx||[]).filter(k=>SPRITEFX[k]).map(k=>SPRITEFX[k]).join('')}
+
+const EX=[
+ ['Ngemut permen',{e:'half',m:'lolli',prop:'lolli'}],['Datar',{e:'half',m:'flat'}],['Senyum tipis',{e:'half',m:'smile',fx:['blush']}],
+ ['Ketawa',{e:'happy',b:'up',m:'grin'}],['Senang banget',{e:'happy',b:'up',m:'grin',fx:['blush','sparkle']}],['Kaget',{e:'wide',b:'up',m:'o',fx:['ex']}],
+ ['Syok berat',{e:'wide',b:'up',m:'tri',fx:['gloom','sweat']}],['Marah',{e:'angry',b:'angry',m:'teeth',fx:['vein']}],['Kesel',{e:'half',b:'angry',m:'wavy',fx:['vein']}],
+ ['Sedih',{e:'teary',b:'sad',m:'frown'}],['Nangis',{e:'cry',b:'sad',m:'tri',fx:['tears']}],['Malu',{e:'half',b:'sad',m:'wavy',eo:{dx:5},fx:['blush2','sweat']}],
+ ['Bingung',{e:'open',bl:'up',br:'sad',m:'wavy',fx:['q']}],['Mikir',{e:'open',b:'flat',m:'sideo',eo:{dx:4,dy:-5},fx:['dots']}],['Smug',{e:'half',bl:'flat',br:'up',m:'smirk'}],
+ ['Lirik sinis',{e:'half',b:'angry',m:'flat',eo:{dx:-5}}],['Ngantuk',{e:'closed',b:'sad',m:'o',fx:['zzz']}],['Ngambek',{e:'half',b:'angry',m:'pout',fx:['blush']}],
+ ['Kagum',{e:'star',b:'up',m:'o',fx:['sparkle']}],['Jatuh cinta',{e:'heart',b:'up',m:'smile',fx:['hearts','blush']}],['Pusing',{e:'spiral',b:'sad',m:'wavy',fx:['sweat']}],
+ ['Gemes ><',{e:'gt',b:'sad',m:'tri',fx:['blush','sweat']}],['Vibing musik',{e:'happy',b:'flat',m:'cat',fx:['notes'],vibe:true}],['Speechless',{e:'dot',b:'flat',m:'flat',fx:['sweat','sigh']}],
+ ['Ngomong semangat',{e:'open',b:'up',m:'vA'}]
+];
+const BLINKABLE=new Set(['half','open','teary','angry','wide']);
+
+const texCache=new Map();
+function svgTexture(key,inner,vb,size){
+  if(texCache.has(key)) return texCache.get(key);
+  const p=new Promise(res=>{const img=new Image();
+    img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;c.getContext('2d').drawImage(img,0,0,size,size);
+      const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;res(t)};
+    img.onerror=()=>res(null);
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${size}" height="${size}">${inner}</svg>`);});
+  texCache.set(key,p);return p;}
+const FACE_VB='44 62 112 112';
+const faceTex=(e,key)=>svgTexture('f:'+key,faceSVG(e),FACE_VB,1024);
+const browTex=(e,key)=>svgTexture('b:'+key,browSVG(e),FACE_VB,512);
+const fxTex=(e,key)=>svgTexture('x:'+key,fxSVG(e),'0 0 200 200',512);
+
+/* ================= Scene ================= */
+const stage=document.getElementById('stage');
+if(!window.THREE){document.getElementById('status').textContent='Library 3D gagal dimuat. Cek koneksi internet lalu muat ulang.';throw new Error('three missing')}
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+if(THREE.RoomEnvironment){const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;}
+const camera=new THREE.PerspectiveCamera(30,1,.05,50);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=1;controls.maxDistance=8;
+const CAMS={close:{p:[.6,1.42,2.95],t:[0,1.22,0]},full:{p:[.6,1.15,4.4],t:[0,.98,0]}};
+function setCam(k){const c=CAMS[k];camera.position.set(...c.p);controls.target.set(...c.t);controls.update();
+  document.getElementById('camClose').setAttribute('aria-pressed',k==='close');document.getElementById('camFull').setAttribute('aria-pressed',k==='full');}
+
+// studio lights: warm key, red rim (like the reference), cool back-left rim
+const key=new THREE.DirectionalLight(0xfff1e6,1.5);key.position.set(-1.6,3.2,2.6);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-1.5;key.shadow.camera.right=1.5;key.shadow.camera.top=2.4;key.shadow.camera.bottom=-.5;key.shadow.radius=6;key.shadow.bias=-.0006;scene.add(key);
+const rimR=new THREE.DirectionalLight(0xff3b2a,3.2);rimR.position.set(2.4,1.8,-1.8);scene.add(rimR);
+const rimL=new THREE.DirectionalLight(0x9fc4ff,1.1);rimL.position.set(-2.4,2,-2);scene.add(rimL);
+scene.add(new THREE.HemisphereLight(0xffffff,0x40201c,.35));
+
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const vinyl=(hex,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:lin(hex),roughness:.36,metalness:0,clearcoat:.7,clearcoatRoughness:.22,envMapIntensity:.45},o));
+const MAT={
+  skin:vinyl(C.skin,{roughness:.45,clearcoat:.35,sheen:0}),
+  hair:vinyl(C.hair,{roughness:.3,clearcoat:1,clearcoatRoughness:.15}),
+  hairUnder:vinyl('#C9A45E',{roughness:.4,clearcoat:.6}),
+  phone:vinyl(C.phone,{roughness:.22,clearcoat:1,clearcoatRoughness:.08}),
+  pad:vinyl(C.pad,{roughness:.6,clearcoat:.2}),
+  accent:vinyl(C.accent,{roughness:.25,clearcoat:1}),
+  hood:vinyl(C.hood,{roughness:.62,clearcoat:.15}),
+  jacket:vinyl(C.jacket,{roughness:.42,clearcoat:.6}),
+  pants:vinyl(C.pants,{roughness:.55,clearcoat:.3}),
+  shoe:vinyl(C.shoe,{roughness:.3,clearcoat:.8}),
+  sole:vinyl('#BFC3C9',{roughness:.5}),
+  white:vinyl('#FFFFFF',{roughness:.3,clearcoat:.8}),
+  candy:vinyl(C.candy,{roughness:.12,clearcoat:1,clearcoatRoughness:.05}),
+};
+function mesh(geo,mat,name,parent){const m=new THREE.Mesh(geo,mat);m.name=name;m.castShadow=true;m.receiveShadow=true;if(parent)parent.add(m);return m}
+// rounded lathe from a 2D profile (y up), handy for capsule-like vinyl parts
+const lathe=(pts,seg=40)=>new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);
+function capsuleProfile(r1,r2,len,n=8){const pts=[];for(let i=0;i<=n;i++){const a=-Math.PI/2+i/n*Math.PI/2;pts.push([r2*Math.cos(a),r2*Math.sin(a)])}
+  for(let i=0;i<=n;i++){const a=i/n*Math.PI/2;pts.push([r1*Math.cos(a),len+r1*Math.sin(a)])}return pts;}
+
+/* sweep: tapered elliptical tube along a curve, cross-section oriented to the head surface */
+function sweep(curve,center,wFn,hFn,segs=36,rad=14){
+  const pos=[],idx=[],up=new THREE.Vector3();
+  for(let i=0;i<=segs;i++){const t=i/segs,c=curve.getPoint(t),tan=curve.getTangent(t).normalize();
+    const n=c.clone().sub(center);n.sub(tan.clone().multiplyScalar(n.dot(tan))).normalize();
+    const b=new THREE.Vector3().crossVectors(tan,n).normalize();const w=wFn(t),h=hFn(t);
+    for(let j=0;j<rad;j++){const a=j/rad*Math.PI*2;const p=c.clone().addScaledVector(b,Math.cos(a)*w).addScaledVector(n,Math.sin(a)*h);pos.push(p.x,p.y,p.z)}}
+  for(let i=0;i<segs;i++)for(let j=0;j<rad;j++){const a=i*rad+j,b2=i*rad+(j+1)%rad,c2=(i+1)*rad+j,d=(i+1)*rad+(j+1)%rad;idx.push(a,b2,c2,b2,d,c2)}
+  // close both ends
+  const s0=pos.length/3,p0=curve.getPoint(0),p1=curve.getPoint(1);pos.push(p0.x,p0.y,p0.z,p1.x,p1.y,p1.z);
+  for(let j=0;j<rad;j++){idx.push(s0,(j+1)%rad,j);idx.push(s0+1,segs*rad+j,segs*rad+(j+1)%rad)}
+  const g=new THREE.BufferGeometry();g.setIndex(idx);g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;}
+
+const root=new THREE.Group();root.name='Ruki';scene.add(root);
+
+/* ---------- body ---------- */
+const body=new THREE.Group();body.name='Body';root.add(body);
+const torsoProf=[[0,.38],[.24,.385],[.29,.42],[.31,.52],[.30,.68],[.265,.82],[.19,.91],[.1,.95],[0,.955]];
+const torso=mesh(lathe(torsoProf,48),MAT.hood,'Hoodie',body);torso.scale.z=.8;
+const jacket=mesh(new THREE.LatheGeometry(torsoProf.map(p=>new THREE.Vector2(p[0]?p[0]*1.07+.006:0,p[1]-(p[1]<.4?.006:0))),48,.5,Math.PI*2-1.0),
+  MAT.jacket,'Jacket',body);jacket.material=MAT.jacket.clone();jacket.material.side=THREE.DoubleSide;jacket.scale.z=.8;
+// jacket lapel edges (rounded rims along the opening)
+[-1,1].forEach(s=>{const pts=torsoProf.slice(1,7).map(p=>{const r=p[0]*1.07+.01,a=.5*s;return new THREE.Vector3(r*Math.sin(a),p[1],r*Math.cos(a)*.8)});
+  mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),24,.018,8),MAT.jacket,'Lapel',body)});
+// hood bunched behind the neck
+const hood=mesh(new THREE.TorusGeometry(.17,.075,18,40),MAT.hood,'Hood',body);hood.rotation.x=Math.PI/2-.25;hood.position.set(0,.93,-.03);hood.scale.set(1.05,1.2,1);
+// strings + aglets
+[-.055,.055].forEach((x,i)=>{const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(x,.9,.2),new THREE.Vector3(x*1.1,.82,.245),new THREE.Vector3(x*1.2,.7,.25)]);
+  mesh(new THREE.TubeGeometry(cv,16,.011,8),MAT.white,'String'+i,body);const ag=mesh(new THREE.CylinderGeometry(.014,.012,.04,10),MAT.white,'Aglet',body);ag.position.set(x*1.2,.68,.25)});
+// kangaroo pocket ridge
+mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-.14,.47,.235),new THREE.Vector3(-.12,.56,.25),new THREE.Vector3(.12,.56,.25),new THREE.Vector3(.14,.47,.235)]),24,.008,6),MAT.hood,'Pocket',body);
+const pin=mesh(new THREE.CylinderGeometry(.034,.034,.018,28),MAT.accent,'Pin',body);pin.rotation.x=Math.PI/2-.2;pin.position.set(.2,.73,.215);
+const neck=mesh(new THREE.CylinderGeometry(.075,.085,.14,20),MAT.skin,'Neck',body);neck.position.y=.98;
+const hips=mesh(lathe([[0,.3],[.27,.3],[.29,.34],[.28,.42],[0,.42]],40),MAT.pants,'Hips',body);hips.scale.z=.8;
+[-1,1].forEach(s=>{
+  const leg=mesh(lathe(capsuleProfile(.11,.1,.22),24),MAT.pants,'Leg'+(s<0?'R':'L'),body);leg.position.set(.13*s,.1,0);
+  const shoe=mesh(new THREE.SphereGeometry(1,32,20),MAT.shoe,'Shoe',body);shoe.scale.set(.13,.085,.19);shoe.position.set(.13*s,.07,.04);
+  const sole=mesh(new THREE.CylinderGeometry(1,1,1,32),MAT.sole,'Sole',body);sole.scale.set(.135,.03,.195);sole.position.set(.13*s,.02,.04);
+});
+const arms={};
+[-1,1].forEach(s=>{
+  const g=new THREE.Group();g.name='Arm'+(s<0?'R':'L');g.position.set(.27*s,.84,0);g.rotation.z=.3*s;body.add(g);
+  const sl=mesh(lathe(capsuleProfile(.085,.075,.26),24),MAT.jacket,'Sleeve',g);sl.rotation.x=Math.PI;sl.position.y=-.0;
+  const cuff=mesh(new THREE.TorusGeometry(.068,.02,10,24),MAT.jacket,'Cuff',g);cuff.rotation.x=Math.PI/2;cuff.position.y=-.33;
+  const hand=mesh(new THREE.SphereGeometry(.075,24,18),MAT.skin,'Hand',g);hand.position.y=-.41;hand.scale.set(1,1.1,.85);
+  const thumb=mesh(new THREE.SphereGeometry(.032,14,10),MAT.skin,'Thumb',g);thumb.position.set(-.05*s,-.38,.05);thumb.scale.set(1,1.4,1);
+  arms[s]=g;
+});
+
+/* ---------- head ---------- */
+const headGroup=new THREE.Group();headGroup.name='Head';headGroup.position.set(0,1.42,0);root.add(headGroup);
+const skull=new THREE.Group();skull.scale.set(1,.93,.95);headGroup.add(skull);
+// head: sphere with fuller chibi cheeks
+const headGeo=new THREE.SphereGeometry(.5,64,48);
+{const p=headGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  const cheek=Math.max(0,-y/.5)*Math.max(0,z/.5);p.setX(i,x*(1+.06*cheek));p.setZ(i,z*(1+.03*cheek))}headGeo.computeVertexNormals();}
+mesh(headGeo,MAT.skin,'HeadSkin',skull);
+
+function planarUV(geo){const pos=geo.attributes.position,uv=geo.attributes.uv,s=.5/56;
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);const svgX=100+x/s,svgY=118-y/s;uv.setXY(i,(svgX-44)/112,1-(svgY-62)/112)}uv.needsUpdate=true;return geo;}
+const faceMat=new THREE.MeshPhysicalMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,roughness:.3,clearcoat:.8,clearcoatRoughness:.1,envMapIntensity:.6});
+const faceGeo=planarUV(new THREE.SphereGeometry(.5,72,48,0,Math.PI,.25,Math.PI-.25));
+{const p=faceGeo.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const cheek=Math.max(0,-y/.5)*Math.max(0,z/.5);
+  p.setX(i,x*(1+.06*cheek)*1.004);p.setY(i,y*1.004);p.setZ(i,z*(1+.03*cheek)*1.004)}faceGeo.computeVertexNormals();}
+const face=new THREE.Mesh(faceGeo,faceMat);face.name='FacePrint';face.renderOrder=2;skull.add(face);
+
+/* ---------- sculpted hair ---------- */
+const HC=new THREE.Vector3(0,0,0);
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const edgeOf=phi=>{const a=Math.abs(phi);return 1.5+(2.15-1.5)*sm(.55,1.75,a)};
+const sph=(r,th,ph)=>new THREE.Vector3(r*Math.sin(th)*Math.sin(ph),r*Math.cos(th),r*Math.sin(th)*Math.cos(ph));
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+// inner cap that fills gaps between clumps
+function capGeo(){const U=96,V=24,pos=[],idx=[];
+  for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const ph=-Math.PI+2*Math.PI*i/U,th=j/V*(edgeOf(ph)-.08),p=sph(.515+.03*Math.sin(th*1.1),th,ph);pos.push(p.x,p.y,p.z)}
+  for(let j=0;j<V;j++)for(let i=0;i<U;i++){const a=j*(U+1)+i,b=a+U+1;idx.push(a,b,a+1,b,b+1,a+1)}
+  const g=new THREE.BufferGeometry();g.setIndex(idx);g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;}
+const hair=new THREE.Group();hair.name='Hair';skull.add(hair);
+mesh(capGeo(),MAT.hairUnder,'HairCap',hair).material.side=THREE.DoubleSide;
+function clump(ph,layer){
+  const front=1-sm(.5,1.4,Math.abs(ph)), e=edgeOf(ph)+(layer?-.06:0)+(rnd()-.5)*.08*(1-front*.5);
+  const swirl=(rnd()-.5)*.12, lift=layer?-.012:0, R=t=>.54+lift+.035*Math.sin(t*Math.PI*.9);
+  const ths=[.06,.35,.7,1.0,e-.22,e-.06,e+.04];
+  const pts=ths.map((th,i)=>{const t=i/(ths.length-1);let r=R(t);
+    if(i===ths.length-1) r+=front>.5?-.012:.03;        // fringe tips tuck in, sides flare out
+    return sph(r,th,ph+swirl*t*t)});
+  const cv=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+  const wb=(layer?.13:.16)*(.85+rnd()*.3), hb=(layer?.045:.06)*(.9+rnd()*.2);
+  const wFn=t=>wb*(t<.22?.45+.55*sm(0,.22,t):1-.9*Math.pow((t-.22)/.78,1.8));
+  const hFn=t=>hb*(t<.2?.5+.5*sm(0,.2,t):1-.75*Math.pow((t-.2)/.8,1.6));
+  return mesh(sweep(cv,HC,wFn,hFn,40,14),layer?MAT.hairUnder:MAT.hair,'HairClump',hair);
+}
+const N=30;for(let i=0;i<N;i++){const ph=-Math.PI+2*Math.PI*(i+.5)/N;clump(ph,1)}
+for(let i=0;i<N;i++){const ph=-Math.PI+2*Math.PI*i/N;clump(ph,0)}
+// crown swirl knot
+const crown=mesh(new THREE.SphereGeometry(.13,24,16),MAT.hair,'HairCrown',hair);crown.position.set(0,.555,-.06);crown.scale.set(1.2,.45,1.2);
+
+// brows printed on a shell just in front of the fringe (anime look)
+const browMat=new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false});
+const browDecal=new THREE.Mesh(planarUV(new THREE.SphereGeometry(.588,48,16,Math.PI/2-.62,1.24,1.25,.5)),browMat);browDecal.name='BrowPrint';browDecal.renderOrder=3;skull.add(browDecal);
+
+/* ---------- headphones ---------- */
+const phones=new THREE.Group();phones.name='Headphones';headGroup.add(phones);
+const bandCurve=new THREE.CatmullRomCurve3(Array.from({length:13},(_,i)=>{const a=Math.PI*i/12;return new THREE.Vector3(-Math.cos(a)*.6,Math.sin(a)*.6*.94-.02,-.02)}));
+mesh(sweep(bandCurve,new THREE.Vector3(0,-.02,-.02),()=>.065,()=>.032,48,16),MAT.phone,'Band',phones);
+mesh(sweep(bandCurve,new THREE.Vector3(0,-.02,-.02),()=>.045,()=>.02,48,12),MAT.pad,'BandCushion',phones).scale.setScalar(.955);
+[-1,1].forEach(s=>{
+  const cup=mesh(lathe([[0,-.075],[.12,-.075],[.165,-.06],[.185,-.02],[.185,.02],[.165,.06],[.12,.075],[0,.075]],48),MAT.phone,'Cup',phones);
+  cup.rotation.z=Math.PI/2;cup.position.set(.6*s,-.05,0);cup.scale.set(1.18,1,1);
+  const cushion=mesh(new THREE.TorusGeometry(.13,.045,16,40),MAT.pad,'Cushion',phones);cushion.rotation.y=Math.PI/2;cushion.position.set(.53*s,-.05,0);cushion.scale.set(1,1.18,1);
+  const ring=mesh(new THREE.TorusGeometry(.12,.012,10,40),MAT.accent,'AccentRing',phones);ring.rotation.y=Math.PI/2;ring.position.set(.68*s,-.05,0);ring.scale.set(1,1.18,1);
+  const dot=mesh(new THREE.SphereGeometry(.035,18,12),MAT.accent,'AccentDot',phones);dot.position.set(.685*s,-.05,0);dot.scale.set(.5,1,1);
+  const yoke=mesh(new THREE.CylinderGeometry(.03,.03,.12,14),MAT.phone,'Yoke',phones);yoke.position.set(.6*s,.12,-.02);
+});
+
+/* ---------- lollipop ---------- */
+const lolli=new THREE.Group();lolli.name='Lollipop';scene.add(lolli);lolli.visible=false;
+const candy=mesh(new THREE.SphereGeometry(.08,32,20),MAT.candy,'Candy',lolli);candy.scale.set(1,1,.55);
+const swirl=mesh(new THREE.TorusGeometry(.045,.008,8,40),MAT.white,'Swirl',candy);swirl.position.z=.075;swirl.scale.z=.5;
+const stick=mesh(new THREE.CylinderGeometry(.011,.011,1,10),MAT.white,'Stick',lolli);
+
+/* ---------- fx sprite + floor ---------- */
+const fxMat=new THREE.SpriteMaterial({transparent:true,depthTest:false,toneMapped:false});
+const fx=new THREE.Sprite(fxMat);fx.name='FX';fx.scale.set(1.8,1.8,1);fx.renderOrder=5;headGroup.add(fx);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.45}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+/* ================= state ================= */
+let cur=1,talking=0,spin=false,autoBlink=true,nextBlink=2,blinkUntil=0,viseme='flat',vibe=false;
+const badge=document.getElementById('badge');
+function faceKey(){const [,e]=EX[cur];const blink=autoBlink&&performance.now()/1000<blinkUntil&&BLINKABLE.has(e.e);
+  const m=talking?viseme:e.m;return {key:cur+'|'+(blink?'b':'o')+'|'+m,e:Object.assign({},e,blink?{e:'closed'}:{},{m})};}
+let shownKey='';
+function refreshFace(){const {key,e}=faceKey();if(key===shownKey)return;
+  faceTex(e,key).then(t=>{if(faceKey().key!==key)return;shownKey=key;faceMat.map=t;faceMat.needsUpdate=true;document.getElementById('status').hidden=true});}
+function setExpr(i){cur=i;const [n,e]=EX[i];badge.textContent=n;vibe=!!e.vibe;lolli.visible=e.prop==='lolli';
+  const hasFx=(e.fx||[]).some(k=>SPRITEFX[k]);fx.visible=false;
+  if(hasFx)fxTex(e,'fx'+i).then(t=>{if(cur!==i)return;fxMat.map=t;fxMat.needsUpdate=true;fx.visible=!!t});
+  browTex(e,'b'+i).then(t=>{if(cur===i){browMat.map=t;browMat.needsUpdate=true}});
+  document.querySelectorAll('#chips button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  if(BLINKABLE.has(e.e))faceTex(Object.assign({},e,{e:'closed'}),i+'|b|'+e.m);
+  refreshFace();}
+document.getElementById('chips').innerHTML=EX.map(([n],i)=>`<button id="ex${i}" aria-pressed="false">${n}</button>`).join('');
+document.querySelectorAll('#chips button').forEach((b,i)=>b.onclick=()=>setExpr(i));
+document.getElementById('talk').onclick=async()=>{if(cur===0)setExpr(1);const VS=['vA','vI','vU','vE','vO','flat'];
+  await Promise.all(VS.map(v=>faceTex(Object.assign({},EX[cur][1],{m:v}),cur+'|o|'+v)));talking=performance.now()/1000+4;};
+const spinBtn=document.getElementById('spin');spinBtn.onclick=()=>{spin=!spin;spinBtn.setAttribute('aria-pressed',spin)};
+const blinkBtn=document.getElementById('blink');blinkBtn.onclick=()=>{autoBlink=!autoBlink;blinkBtn.setAttribute('aria-pressed',autoBlink)};
+document.getElementById('camClose').onclick=()=>{root.rotation.y=0;setCam('close')};
+document.getElementById('camFull').onclick=()=>{root.rotation.y=0;setCam('full')};
+
+/* ================= loop ================= */
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tA=new THREE.Vector3(),tB=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);let lastVis=0;
+function tick(){
+  const t=performance.now()/1000;
+  if(talking&&t>talking){talking=0;viseme='flat'}
+  if(talking&&t-lastVis>.09){lastVis=t;const VS=['vA','vI','vU','vE','vO','flat','vA','vE'];viseme=VS[Math.floor(Math.random()*VS.length)]}
+  if(autoBlink&&t>nextBlink){blinkUntil=t+.13;nextBlink=t+2.5+Math.random()*3}
+  refreshFace();
+  const m=reduce?0:1;
+  torso.scale.y=1+.01*Math.sin(t*2)*m;
+  headGroup.position.y=1.42+(vibe?.025*Math.abs(Math.sin(t*4)):.006*Math.sin(t*2))*m;
+  headGroup.rotation.z=(vibe?.09*Math.sin(t*4):.035*Math.sin(t*.8))*m;
+  headGroup.rotation.x=(vibe?.05*Math.sin(t*8):talking?.03*Math.sin(t*9):0)*m;
+  if(spin&&!reduce)root.rotation.y+=.008;
+  const armR=arms[1],lift=lolli.visible;
+  armR.rotation.x+=((lift?-2.1:0)-armR.rotation.x)*.12;armR.rotation.z+=((lift?-.1:.3)-armR.rotation.z)*.12;
+  if(lift){scene.updateMatrixWorld();tA.set(0,-.22,.5);headGroup.localToWorld(tA);tB.set(0,-.4,0);armR.localToWorld(tB);
+    const dir=tB.clone().sub(tA),len=dir.length();candy.position.copy(tA);
+    candy.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,0,1).applyQuaternion(headGroup.getWorldQuaternion(new THREE.Quaternion())));
+    stick.position.copy(tA).addScaledVector(dir,.5);stick.scale.set(1,len,1);stick.quaternion.setFromUnitVectors(UP,dir.normalize());}
+  controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);}
+setCam('close');setExpr(1);tick();
+</script>

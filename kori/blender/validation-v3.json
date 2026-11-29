@@ -1,0 +1,10 @@
+{
+  "glb_bytes": 30464608,
+  "nodes": 61,
+  "meshes": 61,
+  "materials": 16,
+  "embedded_images": 1,
+  "static_pose": true,
+  "sha256": "d6a35e0eb7527190d58cbe4e80b6882ba9942039b4439c2845eafce522c62ffe",
+  "checks": "header, bounds, geometry, accessories, embedded textures, no cameras; passed"
+}

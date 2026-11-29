@@ -1,0 +1,296 @@
+<!doctype html>
+<!-- HTML/JavaScript · Kori Blender v3 · browser WebGL, Three.js r128 -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Kori — Model Blender v3</title>
+<style>
+:root{--paper:#f5f4f0;--ink:#252a2e;--muted:#626a70;--line:#dcdedb;--accent:#326b60;--white:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}a{color:var(--accent);text-underline-offset:3px}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:4px}[hidden]{display:none!important}
+.wrap{max-width:1360px;margin:auto;padding:32px clamp(16px,4vw,56px) 26px}.top{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.eyebrow{color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.055em;line-height:1;margin:0}h1 span{font-size:12px;letter-spacing:0;font-weight:600;color:var(--muted);vertical-align:middle;margin-left:10px}.intro{max-width:410px;margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+.comparison{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);gap:18px}.comparison.without-reference{grid-template-columns:1fr}.panel{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white);min-width:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:12px}.panel-head strong{font-weight:750}.label{color:var(--muted);font-size:11px}.stage{position:relative;width:100%;height:clamp(390px,56vw,640px);background:#e9e9e6;overflow:hidden}.stage canvas{display:block;width:100%;height:100%;touch-action:none}.stage-note{position:absolute;bottom:16px;left:18px;right:18px;font-size:11px;color:#b7b8bc;text-align:center;pointer-events:none}.status{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:28px;text-align:center;background:rgba(233,233,230,.95);color:var(--ink);font-size:14px;line-height:1.6}.status p{max-width:400px;margin:0}.status[data-state="error"]{background:#f8efeb}.indicator{width:28px;height:28px;border:2px solid #b9c8c2;border-top-color:var(--accent);border-radius:50%;animation:loading 1s linear infinite}.status[data-state="error"] .indicator{display:none}@keyframes loading{to{transform:rotate(360deg)}}
+.reference{margin:0;display:flex;flex-direction:column;height:100%}.reference-image{flex:1;display:flex;align-items:center;justify-content:center;background:#eeece8;min-height:0}.reference img{width:100%;height:clamp(350px,50vw,590px);object-fit:contain;display:block}.reference figcaption{font-size:12px;line-height:1.6;color:var(--muted);padding:14px 20px;margin:0;border-top:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:18px 0}.group{display:flex;flex-wrap:wrap;gap:7px}button,.download{border:1px solid var(--line);background:var(--white);border-radius:9px;color:var(--ink);padding:10px 13px;font-size:12px;font-weight:650;cursor:pointer;text-decoration:none;line-height:1.3}button:hover:not(:disabled),.download:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:wait}button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white}.downloads{display:flex;flex-wrap:wrap;gap:8px}.download{background:transparent}.help{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 24px}.bottom{display:flex;align-items:start;justify-content:space-between;gap:24px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--muted)}.bottom p{margin:0;max-width:700px}.legacy{white-space:nowrap}noscript{display:block;padding:16px;background:#f8dfd6}
+@media(max-width:740px){.wrap{padding-top:24px}.top{align-items:start;flex-direction:column;gap:14px}.comparison{grid-template-columns:1fr}.stage{height:520px;max-height:75vh;min-height:360px}.reference-image img{height:370px}.bottom{flex-direction:column;gap:10px}.controls{align-items:start;flex-direction:column}.panel-head{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){.indicator{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+  <div><p class="eyebrow">KR-01 / Studi karakter</p><h1>Kori<span>BLENDER v3</span></h1></div>
+  <p class="intro">Model Blender yang dimuat langsung dari berkas GLB. Periksa bentuk, material, dan siluet dari berbagai sudut, dengan gambar acuan di sampingnya.</p>
+</header>
+<div class="comparison" id="comparison">
+  <section class="panel" aria-label="Model Kori interaktif">
+    <div class="panel-head"><strong>Model 3D aktual</strong><span class="label" id="modelLabel">Menunggu model</span></div>
+    <div class="stage" id="stage" aria-busy="true">
+      <div class="status" id="status" role="status" aria-live="polite"><span class="indicator" aria-hidden="true"></span><p id="statusText">Memuat pustaka viewer…</p><button id="retry" hidden>Muat ulang halaman</button></div>
+      <div class="stage-note">Geser untuk memutar · Gulir / cubit untuk zoom</div>
+    </div>
+  </section>
+  <figure class="reference panel" id="reference">
+    <div class="panel-head"><strong>Gambar acuan</strong><span class="label">Referensi visual</span></div>
+    <div class="reference-image"><img src="kori-hero.jpg" alt="Gambar acuan karakter Kori untuk perbandingan bentuk dan warna" id="referenceImage"></div>
+    <figcaption id="referenceCaption">Acuan desain, bukan hasil render langsung dari viewer. Pencahayaan dan material dapat menghasilkan tampilan berbeda.</figcaption>
+  </figure>
+</div>
+<nav class="controls" aria-label="Kontrol tampilan model">
+  <div class="group" aria-label="Sudut kamera">
+    <button data-view="front" aria-pressed="true" disabled>Depan</button>
+    <button data-view="quarter" aria-pressed="false" disabled>¾</button>
+    <button data-view="side" aria-pressed="false" disabled>Samping</button>
+    <button data-view="back" aria-pressed="false" disabled>Belakang</button>
+    <button id="fit" disabled>Seluruh badan</button>
+  </div>
+  <div class="group">
+    <button id="spin" aria-pressed="false" disabled>Putar otomatis</button>
+    <button id="toggleReference" aria-pressed="true">Referensi</button>
+  </div>
+</nav>
+<p class="help">Pose dan ekspresi model bersifat statis. Kontrol hanya mengubah kamera; tidak ada simulasi kedip, ekspresi, atau lip-sync.</p>
+<div class="downloads" aria-label="Unduh sumber model">
+  <a class="download" href="kori-blender-v3.glb" download>Unduh model GLB</a>
+  <a class="download" href="blender/kori-v3.blend" download>Unduh sumber Blender</a>
+</div>
+<footer class="bottom" style="margin-top:24px">
+  <p>Ditampilkan dengan Three.js r128 · GLTFLoader · studio gelap dengan rim merah · ACES / sRGB. Material dan tekstur berasal dari GLB, tanpa filter warna tambahan. Tampilan browser tidak identik dengan render Blender atau gambar acuan.</p>
+  <a class="legacy" href="kori-3d-legacy.html">Buka viewer procedural lama ↗</a>
+</footer>
+<noscript>Aktifkan JavaScript untuk melihat model 3D. Berkas GLB dan Blender tetap dapat diunduh melalui tautan di atas.</noscript>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+'use strict';
+(() => {
+  const stage = document.getElementById('stage');
+  const status = document.getElementById('status');
+  const statusText = document.getElementById('statusText');
+  const retry = document.getElementById('retry');
+  const modelLabel = document.getElementById('modelLabel');
+  const viewButtons = Array.from(document.querySelectorAll('[data-view]'));
+  const spin = document.getElementById('spin');
+  const fit = document.getElementById('fit');
+  const toggleReference = document.getElementById('toggleReference');
+  let renderer, scene, camera, controls, bounds, frameRadius, environment;
+  let ready = false;
+  let contextLost = false;
+  const target = { x: 0, y: 0, z: 0 };
+  retry.addEventListener('click', () => window.location.reload());
+  function fail(message, error) {
+    ready = false;
+    stage.setAttribute('aria-busy', 'false');
+    status.hidden = false;
+    status.dataset.state = 'error';
+    statusText.textContent = message;
+    retry.hidden = false;
+    modelLabel.textContent = 'Model belum tersedia';
+    viewButtons.concat([spin, fit]).forEach(button => { button.disabled = true; });
+    if (controls) controls.autoRotate = false;
+    if (error) console.error('Kori viewer:', error);
+  }
+  document.getElementById('referenceImage').addEventListener('error', () => {
+    document.getElementById('referenceCaption').textContent = 'Gambar acuan gagal dimuat.';
+  });
+  toggleReference.addEventListener('click', () => {
+    const visible = toggleReference.getAttribute('aria-pressed') !== 'true';
+    toggleReference.setAttribute('aria-pressed', String(visible));
+    document.getElementById('reference').hidden = !visible;
+    document.getElementById('comparison').classList.toggle('without-reference', !visible);
+    requestAnimationFrame(resize);
+  });
+  function fitDistance() {
+    // A bounding sphere derived from the world-space box fits every camera angle.
+    const vertical = THREE.MathUtils.degToRad(camera.fov / 2);
+    const horizontal = Math.atan(Math.tan(vertical) * camera.aspect);
+    return frameRadius / Math.sin(Math.min(vertical, horizontal)) * 1.02;
+  }
+  function frame(direction) {
+    const distance = fitDistance();
+    controls.target.copy(target);
+    camera.position.copy(target).addScaledVector(direction.normalize(), distance);
+    camera.near = Math.max(frameRadius / 1000, 0.001);
+    camera.far = frameRadius * 100;
+    camera.updateProjectionMatrix();
+    controls.minDistance = frameRadius * 0.65;
+    controls.maxDistance = Math.max(distance * 5, frameRadius * 12);
+    controls.update();
+  }
+  function resize() {
+    if (!renderer || !camera) return;
+    camera.aspect = Math.max(stage.clientWidth, 1) / Math.max(stage.clientHeight, 1);
+    camera.updateProjectionMatrix();
+    renderer.setSize(stage.clientWidth, stage.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    if (ready) frame(camera.position.clone().sub(controls.target));
+  }
+  try {
+    if (!window.THREE || !THREE.GLTFLoader || !THREE.OrbitControls || !THREE.RoomEnvironment) {
+      throw new Error('Pustaka Three.js/CDN belum termuat.');
+    }
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    renderer.setClearColor(0x111113, 1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.setAttribute('aria-label', 'Model Kori 3D; gunakan tombol sudut kamera atau geser untuk memutar');
+    renderer.domElement.setAttribute('role', 'img');
+    stage.prepend(renderer.domElement);
+    renderer.domElement.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      contextLost = true;
+      fail('Konteks grafis terputus. Muat ulang halaman untuk memulihkan viewer.');
+    });
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.enablePan = false;
+    controls.autoRotateSpeed = 1;
+    controls.minPolarAngle = 0.08;
+    controls.maxPolarAngle = Math.PI - 0.08;
+    controls.addEventListener('start', () => {
+      controls.autoRotate = false;
+      spin.setAttribute('aria-pressed', 'false');
+      viewButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    });
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const studio = new THREE.RoomEnvironment();
+    environment = pmrem.fromScene(studio, 0.04);
+    scene.environment = environment.texture;
+    studio.traverse(object => {
+      if (object.geometry) object.geometry.dispose();
+      if (object.material) {
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        materials.forEach(material => material.dispose());
+      }
+    });
+    pmrem.dispose();
+    scene.add(new THREE.HemisphereLight(0xfff4e9, 0x17171a, 0.22));
+    const key = new THREE.DirectionalLight(0xffeee0, 0.95);
+    key.position.set(-3, 5, 4);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -2, right: 2, top: 3, bottom: -1, near: 0.1, far: 15 });
+    key.shadow.bias = -0.0003;
+    key.shadow.normalBias = 0.015;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.35);
+    fill.position.set(-4, 2, 3);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xff5544, 1.2);
+    rim.position.set(1, 3, -4);
+    scene.add(rim);
+    resize();
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+    else window.addEventListener('resize', resize);
+    const directions = {
+      front: new THREE.Vector3(0, 0.045, 1),
+      quarter: new THREE.Vector3(1, 0.08, 1),
+      side: new THREE.Vector3(1, 0, 0),
+      back: new THREE.Vector3(0, 0, -1)
+    };
+    viewButtons.forEach(button => button.addEventListener('click', () => {
+      if (!ready) return;
+      controls.autoRotate = false;
+      spin.setAttribute('aria-pressed', 'false');
+      frame(directions[button.dataset.view].clone());
+      viewButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    fit.addEventListener('click', () => {
+      if (ready) frame(camera.position.clone().sub(controls.target));
+    });
+    spin.addEventListener('click', () => {
+      if (!ready) return;
+      controls.autoRotate = !controls.autoRotate;
+      spin.setAttribute('aria-pressed', String(controls.autoRotate));
+      viewButtons.forEach(button => button.setAttribute('aria-pressed', 'false'));
+    });
+    const clock = new THREE.Clock();
+    function render() {
+      requestAnimationFrame(render);
+      const delta = Math.min(clock.getDelta(), 0.1);
+      if (!ready || contextLost || document.hidden) return;
+      // r128 auto-rotation assumes 60 fps; normalize without animating the model.
+      controls.autoRotateSpeed = delta * 60;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    render();
+    async function loadModel() {
+      const controller = new AbortController();
+      let expired = false;
+      const timeout = setTimeout(() => {
+        expired = true;
+        controller.abort();
+        fail('Lebih dari 60 detik: model atau tekstur belum selesai dimuat. Periksa koneksi, lalu muat ulang halaman.');
+      }, 60000);
+      try {
+        statusText.textContent = 'Mengunduh model Blender v3…';
+        const url = new URL('kori-blender-v3.glb', window.location.href);
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error('HTTP ' + response.status + ' saat memuat GLB');
+        const buffer = await response.arrayBuffer();
+        statusText.textContent = 'Menyiapkan geometri dan tekstur…';
+        const gltf = await new Promise((resolve, reject) => {
+          new THREE.GLTFLoader().parse(buffer, new URL('.', url).href, resolve, reject);
+        });
+        if (contextLost || expired) return;
+        const model = gltf.scene;
+        // GLTFLoader handles linear material factors and sRGB color/emissive maps.
+        // Do not gamma-convert factors again or change normal/roughness texture encoding.
+        model.traverse(object => {
+          if (!object.isMesh) return;
+          object.castShadow = true;
+          object.receiveShadow = false;
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach(material => {
+            if ('envMapIntensity' in material) material.envMapIntensity = 0.28;
+            ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'].forEach(slot => {
+              if (material[slot]) material[slot].anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            });
+          });
+        });
+        model.updateMatrixWorld(true);
+        bounds = new THREE.Box3().setFromObject(model);
+        if (bounds.isEmpty()) throw new Error('GLB tidak memiliki geometri yang dapat ditampilkan.');
+        const center = bounds.getCenter(new THREE.Vector3());
+        frameRadius = bounds.getSize(new THREE.Vector3()).length() / 2;
+        if (!Number.isFinite(frameRadius) || frameRadius <= 0) throw new Error('Dimensi model tidak valid.');
+        Object.assign(target, { x: center.x, y: center.y, z: center.z });
+        scene.add(model);
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: 0.18 }));
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = bounds.min.y - 0.002;
+        floor.receiveShadow = true;
+        scene.add(floor);
+        frame(directions.front.clone());
+        ready = true;
+        stage.setAttribute('aria-busy', 'false');
+        status.hidden = true;
+        modelLabel.textContent = 'GLB v3 · Pose statis';
+        viewButtons.concat([spin, fit]).forEach(button => { button.disabled = false; });
+      } catch (error) {
+        if (expired || contextLost) return;
+        const localHint = location.protocol === 'file:' ? ' Buka melalui server proyek yang sudah berjalan, bukan file://.' : '';
+        fail('Model GLB v3 gagal dimuat. Pastikan berkas ekspor tersedia dan koneksi dapat mengaksesnya.' + localHint, error);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    loadModel();
+  } catch (error) {
+    fail('Viewer gagal dimulai. Periksa dukungan WebGL dan akses ke pustaka CDN, lalu muat ulang halaman.', error);
+  }
+})();
+</script>
+</body>
+</html>

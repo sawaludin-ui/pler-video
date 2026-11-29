@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 2600, in execute_code
+    exec(code, namespace)
+  File "<string>", line 2, in <module>
+AssertionError: Scene GUI memiliki perubahan belum tersimpan
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 1905, in _execute_command_internal
+    result = handler(**params)
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 2616, in execute_code
+    raise Exception(
+Exception: {"exception_type": "AssertionError", "message": "Scene GUI memiliki perubahan belum tersimpan", "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Dimas Sawaludin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.5\\scripts\\addons\\blender_mcp.py\", line 2600, in execute_code\n    exec(code, namespace)\n  File \"<string>\", line 2, in <module>\nAssertionError: Scene GUI memiliki perubahan belum tersimpan\n"}
+Traceback (most recent call last):
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 2600, in execute_code
+    exec(code, namespace)
+  File "<string>", line 6, in <module>
+AttributeError: 'Curve' object has no attribute 'vertices'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 1905, in _execute_command_internal
+    result = handler(**params)
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 2616, in execute_code
+    raise Exception(
+Exception: {"exception_type": "AttributeError", "message": "'Curve' object has no attribute 'vertices'", "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Dimas Sawaludin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.5\\scripts\\addons\\blender_mcp.py\", line 2600, in execute_code\n    exec(code, namespace)\n  File \"<string>\", line 6, in <module>\nAttributeError: 'Curve' object has no attribute 'vertices'\n"}
+Traceback (most recent call last):
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 2600, in execute_code
+    exec(code, namespace)
+  File "<string>", line 6, in <module>
+IndexError: list index out of range
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 1905, in _execute_command_internal
+    result = handler(**params)
+             ^^^^^^^^^^^^^^^^^
+  File "C:\Users\Dimas Sawaludin\AppData\Roaming\Blender Foundation\Blender\4.5\scripts\addons\blender_mcp.py", line 2616, in execute_code
+    raise Exception(
+Exception: {"exception_type": "IndexError", "message": "list index out of range", "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Dimas Sawaludin\\AppData\\Roaming\\Blender Foundation\\Blender\\4.5\\scripts\\addons\\blender_mcp.py\", line 2600, in execute_code\n    exec(code, namespace)\n  File \"<string>\", line 6, in <module>\nIndexError: list index out of range\n"}
